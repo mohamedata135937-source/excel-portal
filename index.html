@@ -2359,7 +2359,10 @@
           const picked = Number(btn.dataset.idx);
           const isRight = picked === current.answer;
           if (isRight) quizScore += 1;
-          btn.classList.add(isRight ? "is-correct" : "is-wrong");
+          // Always reveal the correct option; the picked one goes red when it is wrong.
+          const allOpts = optsEl.querySelectorAll(".quiz-opt");
+          if (allOpts[current.answer]) allOpts[current.answer].classList.add("is-correct");
+          if (!isRight) btn.classList.add("is-wrong");
           if (scoreEl) scoreEl.textContent = `النتيجة: ${quizScore}/${QUIZ_QUESTIONS.length}`;
           if (noteEl) noteEl.textContent = current.note;
           if (nextBtn) nextBtn.disabled = false;
