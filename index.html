@@ -107,6 +107,12 @@
     }
     .quiz-opt:disabled { cursor: default; }
     #quiz-note:empty { display: none; }
+    /* Keep formulas reading left-to-right inside Arabic text */
+    .bidi-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
     #quiz-complete[hidden] { display: none !important; }
   </style>
 </head>
@@ -2329,6 +2335,37 @@
 
     let quizIndex = 0, quizScore = 0, quizAnswered = false;
 
+    // Escapes the text and isolates any formula run (=UPPER(TRIM(CLEAN(B2))) and the like)
+    // so "=" never jumps to the other end of the line inside Arabic text.
+    function bidiHtml(text) {
+      const esc = String(text)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      let out = '', i = 0;
+      while (i < esc.length) {
+        if (esc[i] === '=' && /[A-Za-z_]/.test(esc[i + 1] || '')) {
+          let j = i + 1, depth = 0, seenParen = false, done = false;
+          while (j < esc.length) {
+            const c = esc[j];
+            if (c === '(') { depth += 1; seenParen = true; }
+            else if (c === ')') {
+              depth -= 1;
+              if (depth === 0) { j += 1; done = true; break; }
+              if (depth < 0) break;
+            } else if (depth === 0 && !/[A-Za-z0-9_]/.test(c)) break;
+            j += 1;
+          }
+          if (seenParen && done) {
+            out += '<span class="bidi-ltr">' + esc.slice(i, j) + '</span>';
+            i = j;
+            continue;
+          }
+        }
+        out += esc[i];
+        i += 1;
+      }
+      return out;
+    }
+
     function renderQuiz() {
       const qEl = document.getElementById("quiz-question");
       const optsEl = document.getElementById("quiz-options");
@@ -2350,8 +2387,8 @@
       if (noteEl) noteEl.textContent = "";
       if (doneBox) doneBox.hidden = true;
       if (nextBtn) nextBtn.disabled = true;
-      qEl.textContent = current.q;
-      optsEl.innerHTML = current.options.map((opt, idx) => `<button type="button" class="quiz-opt" data-idx="${idx}">${opt}</button>`).join("");
+      qEl.innerHTML = bidiHtml(current.q);
+      optsEl.innerHTML = current.options.map((opt, idx) => `<button type="button" dir="auto" class="quiz-opt" data-idx="${idx}">${bidiHtml(opt)}</button>`).join("");
       optsEl.querySelectorAll(".quiz-opt").forEach((btn) => {
         btn.addEventListener("click", () => {
           if (quizAnswered) return;
