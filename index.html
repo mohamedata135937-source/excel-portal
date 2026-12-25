@@ -6,6 +6,9 @@
   <title>Excel & Power BI | البوابة التعليمية ولوحة البيانات</title>
   <meta name="description" content="بوابة تعليمية وتفاعلية لتعلم Excel وPower BI، معرض داشبورد Olist، قوالب جاهزة، وركن القصص المصورة." />
 
+  <!-- Inline favicon (data URI): no extra request and no /favicon.ico 404 -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23052E16'/%3E%3Cpath d='M20 17h26v8H29v6h14v8H29v7h18v8H20z' fill='%2384CC16'/%3E%3C/svg%3E" />
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -1051,8 +1054,120 @@
             <p class="text-xs sm:text-sm font-semibold text-gray-500 mt-0.5">حلقات «حُرّاس السطوح» و«أدغال البكسل» — كل حلقة بلينك مباشر على يوتيوب.</p>
           </div>
 
-          <div id="stories-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <!-- Populated dynamically from CONFIG.STORIES -->
+          <div id="episodes-list" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Story cards are written into the HTML itself (no JavaScript needed); CONFIG.STORIES keeps them in sync -->
+          <article data-story-id="hurras-al-sutuh" class="bi-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="h-36 bg-gradient-to-l from-forest via-forestLight to-emeraldBrand p-5 flex flex-col justify-between relative overflow-hidden">
+              <!-- Stylized SVG Abstract Icon Banner (No human photos) -->
+              <svg class="absolute left-4 bottom-2 w-28 h-28 text-white/15 pointer-events-none" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M4.5 4.5a3 3 0 00-3 3v9a3 3 0 003 3h8.25a3 3 0 003-3v-9a3 3 0 00-3-3H4.5zM19.94 18.75l-2.69-2.69V7.94l2.69-2.69c.944-.945 2.56-.276 2.56 1.06v11.38c0 1.336-1.616 2.005-2.56 1.06z"/>
+              </svg>
+              <span class="self-start px-3 py-1 rounded-full bg-limeBright text-forest text-[11px] font-black">سلسلة مغامرات متحركة</span>
+              <h3 class="text-xl font-black text-white relative z-10">حُرّاس السطوح</h3>
+            </div>
+            <div class="p-5 space-y-4 flex-1 flex flex-col justify-between">
+              <div class="space-y-2">
+                <p class="text-[11px] font-extrabold text-gray-500 mb-2">الشخصيات:</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg bg-sageBg border border-sageBorder text-[11px] font-bold text-forest">نونة</span><span class="px-2.5 py-1 rounded-lg bg-sageBg border border-sageBorder text-[11px] font-bold text-forest">عمر</span><span class="px-2.5 py-1 rounded-lg bg-sageBg border border-sageBorder text-[11px] font-bold text-forest">بندق</span>
+            </div>
+                
+              </div>
+              <div class="space-y-2 pt-3 border-t border-sageBorder">
+                
+              <a href="https://www.youtube.com/shorts/xqaf7VSUETc" data-video-url="https://www.youtube.com/shorts/xqaf7VSUETc" data-episode-id="" target="_blank" rel="noopener" class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-sageBg hover:bg-emerald-50 border border-sageBorder hover:border-emeraldBrand transition">
+                <span class="text-xs font-extrabold text-forest">الجزء ٢ — حلقة كاملة (١:٣١)</span>
+                <span class="flex items-center gap-1.5 shrink-0">
+                  
+                  <span class="text-[10px] font-bold text-emeraldBrand bg-white px-2 py-0.5 rounded-md border border-sageBorder">حلقة كاملة</span>
+                </span>
+              </a>
+              <a href="https://www.youtube.com/shorts/Z0AKQue6ZVE" data-video-url="https://www.youtube.com/shorts/Z0AKQue6ZVE" data-episode-id="" target="_blank" rel="noopener" class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-sageBg hover:bg-emerald-50 border border-sageBorder hover:border-emeraldBrand transition">
+                <span class="text-xs font-extrabold text-forest">الحلقة ١ — النسخة الكاملة</span>
+                <span class="flex items-center gap-1.5 shrink-0">
+                  
+                  <span class="text-[10px] font-bold text-emeraldBrand bg-white px-2 py-0.5 rounded-md border border-sageBorder">حلقة كاملة</span>
+                </span>
+              </a>
+              <a href="https://www.youtube.com/shorts/ZCdBHNTPsV4" data-video-url="https://www.youtube.com/shorts/ZCdBHNTPsV4" data-episode-id="" target="_blank" rel="noopener" class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-sageBg hover:bg-emerald-50 border border-sageBorder hover:border-emeraldBrand transition">
+                <span class="text-xs font-extrabold text-forest">الحلقة ١ — المفتاح القديم (نسخة قصيرة)</span>
+                <span class="flex items-center gap-1.5 shrink-0">
+                  
+                  <span class="text-[10px] font-bold text-emeraldBrand bg-white px-2 py-0.5 rounded-md border border-sageBorder">YouTube Short</span>
+                </span>
+              </a>
+              </div>
+            </div>
+          </article>
+          <article data-story-id="pixel-jungle" class="bi-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="h-36 bg-gradient-to-l from-forestMid via-emeraldBrand to-limeBrand p-5 flex flex-col justify-between relative overflow-hidden">
+              <!-- Stylized SVG Abstract Icon Banner (No human photos) -->
+              <svg class="absolute left-4 bottom-2 w-28 h-28 text-white/15 pointer-events-none" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M4.5 4.5a3 3 0 00-3 3v9a3 3 0 003 3h8.25a3 3 0 003-3v-9a3 3 0 00-3-3H4.5zM19.94 18.75l-2.69-2.69V7.94l2.69-2.69c.944-.945 2.56-.276 2.56 1.06v11.38c0 1.336-1.616 2.005-2.56 1.06z"/>
+              </svg>
+              <span class="self-start px-3 py-1 rounded-full bg-white text-forest text-[11px] font-black">مغامرات 3D في غابة رقمية</span>
+              <h3 class="text-xl font-black text-white relative z-10">أدغال البكسل</h3>
+            </div>
+            <div class="p-5 space-y-4 flex-1 flex flex-col justify-between">
+              <div class="space-y-2">
+                <p class="text-[11px] font-extrabold text-gray-500 mb-2">الشخصيات:</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg bg-sageBg border border-sageBorder text-[11px] font-bold text-forest">يوسف</span><span class="px-2.5 py-1 rounded-lg bg-sageBg border border-sageBorder text-[11px] font-bold text-forest">بِكس</span><span class="px-2.5 py-1 rounded-lg bg-sageBg border border-sageBorder text-[11px] font-bold text-forest">كراش</span>
+            </div>
+                
+              </div>
+              <div class="space-y-2 pt-3 border-t border-sageBorder">
+                
+              <a href="https://www.youtube.com/shorts/jCNCgJG2z6c" data-video-url="https://www.youtube.com/shorts/jCNCgJG2z6c" data-episode-id="" target="_blank" rel="noopener" class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-sageBg hover:bg-emerald-50 border border-sageBorder hover:border-emeraldBrand transition">
+                <span class="text-xs font-extrabold text-forest">الحلقة ٦</span>
+                <span class="flex items-center gap-1.5 shrink-0">
+                  
+                  <span class="text-[10px] font-bold text-emeraldBrand bg-white px-2 py-0.5 rounded-md border border-sageBorder">حلقة كاملة</span>
+                </span>
+              </a>
+              <a href="https://www.youtube.com/shorts/NBOjmyAzNow" data-video-url="https://www.youtube.com/shorts/NBOjmyAzNow" data-episode-id="" target="_blank" rel="noopener" class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-sageBg hover:bg-emerald-50 border border-sageBorder hover:border-emeraldBrand transition">
+                <span class="text-xs font-extrabold text-forest">الحلقة ٥</span>
+                <span class="flex items-center gap-1.5 shrink-0">
+                  
+                  <span class="text-[10px] font-bold text-emeraldBrand bg-white px-2 py-0.5 rounded-md border border-sageBorder">حلقة كاملة</span>
+                </span>
+              </a>
+              <a href="https://www.youtube.com/shorts/rsif5DSyTpo" data-video-url="https://www.youtube.com/shorts/rsif5DSyTpo" data-episode-id="" target="_blank" rel="noopener" class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-sageBg hover:bg-emerald-50 border border-sageBorder hover:border-emeraldBrand transition">
+                <span class="text-xs font-extrabold text-forest">الفيل اللي عطس: القصة الكاملة وإيه اللي حصل بعده</span>
+                <span class="flex items-center gap-1.5 shrink-0">
+                  
+                  <span class="text-[10px] font-bold text-emeraldBrand bg-white px-2 py-0.5 rounded-md border border-sageBorder">حلقة كاملة</span>
+                </span>
+              </a>
+              </div>
+            </div>
+          </article>
+          <article data-story-id="hotel-lost-minutes" class="bi-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="h-36 bg-gradient-to-l from-forest via-forestLight to-limeBrand p-5 flex flex-col justify-between relative overflow-hidden">
+              <!-- Stylized SVG Abstract Icon Banner (No human photos) -->
+              <svg class="absolute left-4 bottom-2 w-28 h-28 text-white/15 pointer-events-none" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M4.5 4.5a3 3 0 00-3 3v9a3 3 0 003 3h8.25a3 3 0 003-3v-9a3 3 0 00-3-3H4.5zM19.94 18.75l-2.69-2.69V7.94l2.69-2.69c.944-.945 2.56-.276 2.56 1.06v11.38c0 1.336-1.616 2.005-2.56 1.06z"/>
+              </svg>
+              <span></span>
+              <h3 class="text-xl font-black text-white relative z-10">فندق الدقائق الضائعة</h3>
+            </div>
+            <div class="p-5 space-y-4 flex-1 flex flex-col justify-between">
+              <div class="space-y-2">
+                
+                <p class="text-xs text-gray-600 leading-relaxed">زبون يطلب مسح آخر 5 دقائق من خناقته، فيحفظ الفندق السبب في ظرف مختوم بالشمع الأحمر بحوار متواصل.</p>
+              </div>
+              <div class="space-y-2 pt-3 border-t border-sageBorder">
+                
+              <div data-episode-id="hotel-lost-minutes-ep1" class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-sageBg border border-dashed border-emeraldBrand/40">
+                <span class="text-xs font-extrabold text-forest">الحلقة 1: الغرفة اللي مفيهاش مراية</span>
+                <span class="flex items-center gap-1.5 shrink-0">
+                  <span class="text-[10px] font-bold text-gray-600 bg-white px-2 py-0.5 rounded-md border border-sageBorder shrink-0">9:16</span>
+                  <span class="text-[10px] font-extrabold text-emeraldBrand bg-white px-2 py-0.5 rounded-md border border-emeraldBrand/40">جاهز للرفع • 0:54</span>
+                </span>
+              </div>
+              </div>
+            </div>
+          </article>
           </div>
         </section>
 
@@ -1101,13 +1216,13 @@
       <!-- Order Form -->
       <form id="order-form" class="p-5 sm:p-6 space-y-4">
         <div>
-          <label for="order-name" class="block text-xs font-extrabold text-forest mb-1.5">الاسم <span class="text-rose-500">*</span></label>
-          <input id="order-name" type="text" required placeholder="مثال: أحمد محمد" class="w-full rounded-xl bg-sageBg border border-sageBorder px-4 py-2.5 text-sm font-semibold text-forest focus:outline-none focus:border-emeraldBrand focus:bg-white transition" />
+          <label for="client-name" class="block text-xs font-extrabold text-forest mb-1.5">الاسم <span class="text-rose-500">*</span></label>
+          <input id="client-name" type="text" required placeholder="مثال: أحمد محمد" class="w-full rounded-xl bg-sageBg border border-sageBorder px-4 py-2.5 text-sm font-semibold text-forest focus:outline-none focus:border-emeraldBrand focus:bg-white transition" />
         </div>
 
         <div>
-          <label for="order-service" class="block text-xs font-extrabold text-forest mb-1.5">نوع الخدمة <span class="text-rose-500">*</span></label>
-          <select id="order-service" class="w-full rounded-xl bg-sageBg border border-sageBorder px-4 py-2.5 text-sm font-bold text-forest focus:outline-none focus:border-emeraldBrand focus:bg-white transition">
+          <label for="service-type" class="block text-xs font-extrabold text-forest mb-1.5">نوع الخدمة <span class="text-rose-500">*</span></label>
+          <select id="service-type" class="w-full rounded-xl bg-sageBg border border-sageBorder px-4 py-2.5 text-sm font-bold text-forest focus:outline-none focus:border-emeraldBrand focus:bg-white transition">
             <option value="قوالب وشيتات Excel مخصصة (مبيعات، مخزون، متابعة)">قوالب وشيتات Excel مخصصة (مبيعات، مخزون، متابعة)</option>
             <option value="لوحات تحكم Power BI & DAX متكاملة">لوحات تحكم Power BI & DAX متكاملة</option>
             <option value="جلسة تأسيس 1-on-1 أو مراجعة مشروع">جلسة تأسيس 1-on-1 أو مراجعة مشروع</option>
@@ -1115,26 +1230,26 @@
         </div>
 
         <div>
-          <label for="order-details" class="block text-xs font-extrabold text-forest mb-1.5">تفاصيل المشروع / المطلوب <span class="text-rose-500">*</span></label>
-          <textarea id="order-details" rows="3" required placeholder="اشرح باختصار طبيعة بياناتك أو المؤشرات التي تحتاجها..." class="w-full rounded-xl bg-sageBg border border-sageBorder px-4 py-2.5 text-sm font-semibold text-forest focus:outline-none focus:border-emeraldBrand focus:bg-white transition resize-none"></textarea>
+          <label for="project-details" class="block text-xs font-extrabold text-forest mb-1.5">تفاصيل المشروع / المطلوب <span class="text-rose-500">*</span></label>
+          <textarea id="project-details" rows="3" required placeholder="اشرح باختصار طبيعة بياناتك أو المؤشرات التي تحتاجها..." class="w-full rounded-xl bg-sageBg border border-sageBorder px-4 py-2.5 text-sm font-semibold text-forest focus:outline-none focus:border-emeraldBrand focus:bg-white transition resize-none"></textarea>
         </div>
 
         <div>
-          <label for="order-budget" class="block text-xs font-extrabold text-forest mb-1.5">الميزانية التقريبية (اختياري)</label>
-          <input id="order-budget" type="text" placeholder="مثال: 1000 - 2000 جنيه مصري أو غير محدد" class="w-full rounded-xl bg-sageBg border border-sageBorder px-4 py-2.5 text-sm font-semibold text-forest focus:outline-none focus:border-emeraldBrand focus:bg-white transition" />
+          <label for="project-budget" class="block text-xs font-extrabold text-forest mb-1.5">الميزانية التقريبية (اختياري)</label>
+          <input id="project-budget" type="text" placeholder="مثال: 1000 - 2000 جنيه مصري أو غير محدد" class="w-full rounded-xl bg-sageBg border border-sageBorder px-4 py-2.5 text-sm font-semibold text-forest focus:outline-none focus:border-emeraldBrand focus:bg-white transition" />
         </div>
 
         <!-- Live WhatsApp Message Preview -->
         <div>
           <span class="block text-[11px] font-extrabold text-gray-500 mb-1.5">معاينة رسالة واتساب المباشرة:</span>
-          <pre id="live-wa-preview" class="whitespace-pre-wrap font-cairo text-xs font-bold text-forest bg-sageBg border border-sageBorder rounded-xl p-3.5 leading-relaxed"></pre>
+          <pre id="wa-preview" class="whitespace-pre-wrap font-cairo text-xs font-bold text-forest bg-sageBg border border-sageBorder rounded-xl p-3.5 leading-relaxed"></pre>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
           <button id="copy-wa-btn" type="button" class="py-3 px-4 rounded-xl bg-sageBg border border-emeraldBrand/40 text-forest text-xs sm:text-sm font-black hover:bg-forest hover:text-limeBright transition flex items-center justify-center gap-2">
             نسخ الرسالة
           </button>
-          <button type="submit" class="py-3 px-4 rounded-xl bg-limeBright text-forest text-xs sm:text-sm font-black hover:bg-lime-400 active:scale-[0.98] transition shadow-lg shadow-limeBright/25 flex items-center justify-center gap-2">
+          <button id="wa-send-btn" type="submit" class="py-3 px-4 rounded-xl bg-limeBright text-forest text-xs sm:text-sm font-black hover:bg-lime-400 active:scale-[0.98] transition shadow-lg shadow-limeBright/25 flex items-center justify-center gap-2">
             إرسال عبر واتساب
           </button>
         </div>
@@ -1558,6 +1673,26 @@
             { title: 'الحلقة ٥', tag: 'حلقة كاملة', url: 'https://www.youtube.com/shorts/NBOjmyAzNow' },
             { title: 'الفيل اللي عطس: القصة الكاملة وإيه اللي حصل بعده', tag: 'حلقة كاملة', url: 'https://www.youtube.com/shorts/rsif5DSyTpo' }
           ]
+        },
+        {
+          id: 'hotel-lost-minutes',
+          title: 'فندق الدقائق الضائعة',
+          subtitle: '',
+          characters: [],
+          gradient: 'from-forest via-forestLight to-limeBrand',
+          badgeColor: 'bg-limeBright text-forest',
+          episodes: [
+            {
+              id: 'hotel-lost-minutes-ep1',
+              title: 'الحلقة 1: الغرفة اللي مفيهاش مراية',
+              duration: '0:54',
+              format: '9:16',
+              summary: 'زبون يطلب مسح آخر 5 دقائق من خناقته، فيحفظ الفندق السبب في ظرف مختوم بالشمع الأحمر بحوار متواصل.',
+              // ⬇︎ ضيف لينك الحلقة هنا بعد الرفع (يوتيوب / تيك توك). سيبها فاضية يبقى البادج «جاهز للرفع» بدل زرار مشاهدة.
+              videoUrl: '',
+              status: 'جاهز للرفع'
+            }
+          ]
         }
       ]
 
@@ -1579,20 +1714,38 @@
       }, 3000);
     }
 
-    function copyTextToClipboard(text, successMsg = 'تم النسخ بنجاح!') {
+    function copyFallback(text) {
       const ta = document.createElement('textarea');
       ta.value = text;
+      ta.setAttribute('readonly', '');
       ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
+      ta.focus();
       ta.select();
-      try {
-        document.execCommand('copy');
-        showToast(successMsg);
-      } catch (err) {
-        showToast('تعذّر النسخ التلقائي، يمكنك تحديد النص ونسخه يدويًا.');
-      }
+      ta.setSelectionRange(0, ta.value.length);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
       document.body.removeChild(ta);
+      return ok;
+    }
+
+    async function copyTextToClipboard(text, successMsg = 'تم النسخ بنجاح!') {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(successMsg);
+          return true;
+        } catch (err) { /* fall through to the legacy path */ }
+      }
+      if (copyFallback(text)) {
+        showToast(successMsg);
+        return true;
+      }
+      showToast('تعذّر النسخ التلقائي، يمكنك تحديد النص ونسخه يدويًا.');
+      return false;
     }
 
     // ==========================================================
@@ -2030,34 +2183,61 @@
     // ==========================================================
     // Animated Stories Corner (Populated from CONFIG.STORIES)
     // ==========================================================
-    document.getElementById('stories-grid').innerHTML = CONFIG.STORIES.map(story => `
-      <article class="bi-card rounded-2xl overflow-hidden flex flex-col">
+    document.getElementById('episodes-list').innerHTML = CONFIG.STORIES.map(story => {
+      const summaries = (story.episodes || [])
+        .filter(ep => ep.summary)
+        .map(ep => `<p class="text-xs text-gray-600 leading-relaxed">${ep.summary}</p>`)
+        .join('');
+      const characters = (story.characters && story.characters.length)
+        ? `<p class="text-[11px] font-extrabold text-gray-500 mb-2">الشخصيات:</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${story.characters.map(c => `<span class="px-2.5 py-1 rounded-lg bg-sageBg border border-sageBorder text-[11px] font-bold text-forest">${c}</span>`).join('')}
+            </div>`
+        : '';
+      const episodes = (story.episodes || []).map(ep => {
+        const link = ep.videoUrl || ep.url || '';
+        const title = `<span class="text-xs font-extrabold text-forest">${ep.title}</span>`;
+        const chips = `${ep.format ? `<span class="text-[10px] font-bold text-gray-600 bg-white px-2 py-0.5 rounded-md border border-sageBorder shrink-0">${ep.format}</span>` : ''}`;
+        if (!link) {
+          return `
+              <div data-episode-id="${ep.id || ''}" class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-sageBg border border-dashed border-emeraldBrand/40">
+                ${title}
+                <span class="flex items-center gap-1.5 shrink-0">
+                  ${chips}
+                  <span class="text-[10px] font-extrabold text-emeraldBrand bg-white px-2 py-0.5 rounded-md border border-emeraldBrand/40">${ep.status || 'جاهز للرفع'}${ep.duration ? ` • ${ep.duration}` : ''}</span>
+                </span>
+              </div>`;
+        }
+        return `
+              <a href="${link}" data-video-url="${link}" data-episode-id="${ep.id || ''}" target="_blank" rel="noopener" class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-sageBg hover:bg-emerald-50 border border-sageBorder hover:border-emeraldBrand transition">
+                ${title}
+                <span class="flex items-center gap-1.5 shrink-0">
+                  ${chips}
+                  <span class="text-[10px] font-bold text-emeraldBrand bg-white px-2 py-0.5 rounded-md border border-sageBorder">${ep.tag || 'حلقة كاملة'}</span>
+                </span>
+              </a>`;
+      }).join('');
+      return `
+      <article data-story-id="${story.id}" class="bi-card rounded-2xl overflow-hidden flex flex-col">
         <div class="h-36 bg-gradient-to-l ${story.gradient} p-5 flex flex-col justify-between relative overflow-hidden">
           <!-- Stylized SVG Abstract Icon Banner (No human photos) -->
           <svg class="absolute left-4 bottom-2 w-28 h-28 text-white/15 pointer-events-none" fill="currentColor" viewBox="0 0 24 24">
             <path d="M4.5 4.5a3 3 0 00-3 3v9a3 3 0 003 3h8.25a3 3 0 003-3v-9a3 3 0 00-3-3H4.5zM19.94 18.75l-2.69-2.69V7.94l2.69-2.69c.944-.945 2.56-.276 2.56 1.06v11.38c0 1.336-1.616 2.005-2.56 1.06z"/>
           </svg>
-          <span class="self-start px-3 py-1 rounded-full ${story.badgeColor} text-[11px] font-black">${story.subtitle}</span>
+          ${story.subtitle ? `<span class="self-start px-3 py-1 rounded-full ${story.badgeColor} text-[11px] font-black">${story.subtitle}</span>` : '<span></span>'}
           <h3 class="text-xl font-black text-white relative z-10">${story.title}</h3>
         </div>
         <div class="p-5 space-y-4 flex-1 flex flex-col justify-between">
-          <div>
-            <p class="text-[11px] font-extrabold text-gray-500 mb-2">الشخصيات:</p>
-            <div class="flex flex-wrap gap-1.5">
-              ${story.characters.map(c => `<span class="px-2.5 py-1 rounded-lg bg-sageBg border border-sageBorder text-[11px] font-bold text-forest">${c}</span>`).join('')}
-            </div>
+          <div class="space-y-2">
+            ${characters}
+            ${summaries}
           </div>
           <div class="space-y-2 pt-3 border-t border-sageBorder">
-            ${story.episodes.map(ep => `
-              <a href="${ep.url}" data-video-url="${ep.url}" ${ep.url === '#' ? `onclick="event.preventDefault(); showToast('أضف رابط الحلقة داخل CONFIG.STORIES')"` : 'target="_blank" rel="noopener"'} class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-sageBg hover:bg-emerald-50 border border-sageBorder hover:border-emeraldBrand transition">
-                <span class="text-xs font-extrabold text-forest">${ep.title}</span>
-                <span class="text-[10px] font-bold text-emeraldBrand bg-white px-2 py-0.5 rounded-md border border-sageBorder shrink-0">${ep.tag}</span>
-              </a>
-            `).join('')}
+            ${episodes}
           </div>
         </div>
-      </article>
-    `).join('');
+      </article>`;
+    }).join('');
 
     // ==========================================================
     // Interactive Quick Quiz (5 Questions)
@@ -2162,28 +2342,31 @@
     // Interactive Order / WhatsApp Modal
     // ==========================================================
     const orderModal = document.getElementById('order-modal');
-    const orderName = document.getElementById('order-name');
-    const orderService = document.getElementById('order-service');
-    const orderDetails = document.getElementById('order-details');
-    const orderBudget = document.getElementById('order-budget');
-    const liveWaPreview = document.getElementById('live-wa-preview');
+    const orderName = document.getElementById('client-name');
+    const orderService = document.getElementById('service-type');
+    const orderDetails = document.getElementById('project-details');
+    const orderBudget = document.getElementById('project-budget');
+    const waPreview = document.getElementById('wa-preview');
 
+    const WA_GREETING = 'مرحبًا محمد عطا،';
+    const clean = v => String(v || '').replace(/[ \t]+/g, ' ').trim();
+
+    // Sends only the lines that actually have a value: empty lines are dropped.
     function buildWhatsAppMessage() {
-      const name = orderName.value.trim() || '[الاسم]';
-      const service = orderService.value;
-      const details = orderDetails.value.trim() || '[تفاصيل المشروع / المطلوب]';
-      const budget = orderBudget.value.trim();
-      let msg =
-        `مرحبًا، أرغب في طلب خدمة من موقع «Excel & Power BI»:\n` +
-        `• الاسم: ${name}\n` +
-        `• نوع الخدمة: ${service}\n` +
-        `• التفاصيل: ${details}`;
-      if (budget) msg += `\n• الميزانية التقريبية: ${budget}`;
-      return msg;
+      const name = clean(orderName.value);
+      const service = clean(orderService.value);
+      const details = clean(orderDetails.value);
+      const budget = clean(orderBudget.value);
+      const lines = [WA_GREETING];
+      if (name) lines.push(`الاسم: ${name}`);
+      if (service) lines.push(`الخدمة المطلوبة: ${service}`);
+      if (details) lines.push(`تفاصيل المشروع: ${details}`);
+      if (budget) lines.push(`الميزانية التقريبية: ${budget}`);
+      return lines.filter(line => line && line.trim()).join('\n');
     }
 
     function updateLivePreview() {
-      liveWaPreview.textContent = buildWhatsAppMessage();
+      waPreview.textContent = buildWhatsAppMessage();
     }
 
     function openOrderModal(defaultService) {
@@ -2213,10 +2396,20 @@
       copyTextToClipboard(buildWhatsAppMessage(), 'تم نسخ رسالة واتساب بنجاح!');
     });
 
+    function whatsAppUrl(msg) {
+      return `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+
     document.getElementById('order-form').addEventListener('submit', e => {
       e.preventDefault();
-      const msg = buildWhatsAppMessage();
-      const url = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      const url = whatsAppUrl(buildWhatsAppMessage());
+      window.open(url, '_blank', 'noopener');
+      showToast('جاري فتح واتساب برسالتك الجاهزة!');
+    });
+
+    document.getElementById('wa-send-btn').addEventListener('click', e => {
+      e.preventDefault();
+      const url = whatsAppUrl(buildWhatsAppMessage());
       window.open(url, '_blank', 'noopener');
       showToast('جاري فتح واتساب برسالتك الجاهزة!');
     });
