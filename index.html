@@ -73,6 +73,41 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+    /* Quiz options: site colours, correct = green, wrong = calm red */
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: right;
+      padding: 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid #DDE7E0;
+      background: #F4F7F5;
+      color: #052E16;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.6;
+      cursor: pointer;
+      transition: border-color .18s ease, background-color .18s ease, color .18s ease;
+    }
+    .quiz-opt:hover:not(:disabled) {
+      border-color: #15803D;
+      background: #ECFDF5;
+    }
+    .quiz-opt.is-correct {
+      border: 2px solid #15803D;
+      background: #DCFCE7;
+      color: #052E16;
+      font-weight: 800;
+    }
+    .quiz-opt.is-wrong {
+      border: 2px solid #BE123C;
+      background: #FEF2F2;
+      color: #9F1239;
+      font-weight: 800;
+    }
+    .quiz-opt:disabled { cursor: default; }
+    #quiz-note:empty { display: none; }
+    #quiz-complete[hidden] { display: none !important; }
   </style>
 </head>
 <body class="bg-sageBg text-forest antialiased overflow-x-hidden">
@@ -1018,8 +1053,8 @@
               <h2 class="text-xl font-black text-forest">اختبار سريع في Excel & Power BI</h2>
             </div>
             <div class="flex items-center gap-2.5">
-              <span id="quiz-progress-text" class="text-xs font-bold text-gray-500">السؤال 1 من 5</span>
-              <span class="px-3 py-1.5 rounded-xl bg-forest text-limeBright text-xs font-extrabold">النتيجة: <span id="quiz-score">0</span>/5</span>
+              <span id="quiz-progress" class="text-xs font-bold text-gray-500">السؤال 1 من 5</span>
+              <span id="quiz-score" class="px-3 py-1.5 rounded-xl bg-forest text-limeBright text-xs font-extrabold">النتيجة: 0/5</span>
             </div>
           </div>
 
@@ -1030,19 +1065,19 @@
           <div id="quiz-content">
             <h3 id="quiz-question" class="text-base sm:text-lg font-extrabold text-forest mb-4 leading-snug"></h3>
             <div id="quiz-options" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-            <div id="quiz-feedback" class="hidden mt-4 p-4 rounded-xl text-xs sm:text-sm font-bold leading-relaxed"></div>
+            <p id="quiz-note" class="mt-4 p-4 rounded-xl bg-sageBg border border-sageBorder text-xs sm:text-sm font-bold text-forest leading-relaxed"></p>
             <div class="mt-5 flex justify-end">
-              <button id="quiz-next-btn" type="button" class="hidden px-6 py-2.5 rounded-xl bg-forest text-limeBright text-sm font-extrabold hover:bg-emeraldBrand hover:text-white transition shadow-md">السؤال التالي</button>
+              <button id="quiz-next" type="button" disabled class="px-6 py-2.5 rounded-xl bg-forest text-limeBright text-sm font-extrabold hover:bg-emeraldBrand hover:text-white transition shadow-md disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-forest disabled:hover:text-limeBright">السؤال التالي</button>
             </div>
           </div>
 
-          <div id="quiz-result" class="hidden text-center py-6 space-y-4">
+          <div id="quiz-complete" hidden class="text-center py-6 space-y-4">
             <div class="w-16 h-16 mx-auto rounded-2xl bg-forest text-limeBright flex items-center justify-center shadow-lg">
               <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0"/></svg>
             </div>
             <h3 class="text-xl font-black text-forest">ممتاز! أنهيت الاختبار السريع</h3>
-            <p id="quiz-result-text" class="text-sm font-bold text-emeraldBrand"></p>
-            <button id="quiz-retry-btn" type="button" class="px-6 py-2.5 rounded-xl bg-forest text-limeBright text-sm font-extrabold hover:bg-emeraldBrand hover:text-white transition">إعادة الاختبار</button>
+            <p class="text-sm font-bold text-emeraldBrand">شوف نتيجتك فوق، وتقدر تعيد الاختبار من الأول في أي وقت.</p>
+            <button id="quiz-restart" type="button" class="px-6 py-2.5 rounded-xl bg-forest text-limeBright text-sm font-extrabold hover:bg-emeraldBrand hover:text-white transition">إعادة الاختبار</button>
           </div>
         </section>
 
@@ -2274,101 +2309,83 @@
     // ==========================================================
     // Interactive Quick Quiz (5 Questions)
     // ==========================================================
-    const quizData = [
-      {
-        q: 'ما السبب الرئيسي لتوقف الفرز والفلترة (Sort & Filter) داخل جدول إكسل؟',
-        options: ['تغيير حجم الخط', 'وجود خلايا مدمجة (Merged Cells)', 'استخدام دالة SUM', 'إضافة حدود للجدول'],
-        correct: 1,
-        note: 'الخلايا المدمجة تعيق ترتيب الصفوف وتمنع عمل الفرز والفلترة بشكل صحيح.'
-      },
-      {
-        q: 'أي دالة تُستخدم في Excel للجمع المشروط بناءً على أكثر من شرط؟',
-        options: ['SUM', 'COUNT', 'SUMIFS', 'TRIM'],
-        correct: 2,
-        note: 'دالة SUMIFS مصممة خصيصًا للجمع باستخدام معيارين أو أكثر في نفس الوقت.'
-      },
-      {
-        q: 'لإرجاع 3 نتائج مختلفة في معادلة إكسل واحدة حسب شروط متدرجة نستخدم:',
-        options: ['IF المتداخلة (IF جوه IF)', 'دمج الخلايا', 'الفرز التنازلي', 'حذف الأعمدة'],
-        correct: 0,
-        note: 'استخدام IF داخل IF يسمح بفحص أكثر من شرط وإرجاع 3 نتائج أو أكثر.'
-      },
-      {
-        q: 'في DAX (Power BI)، أي دالة أنسب لحساب AOV لتجنّب خطأ القسمة على صفر؟',
-        options: ['DIVIDE', 'SUM', 'CONCATENATE', 'AVERAGE'],
-        correct: 0,
-        note: 'دالة DIVIDE تنفّذ القسمة بأمان وتتعامل تلقائيًا مع القسمة على صفر.'
-      },
-      {
-        q: 'لضمان دقة قياسات الوقت (MTD / QTD / YTD) في Power BI يُفضّل إنشاء:',
-        options: ['خلايا مدمجة', 'جدول تاريخ مستقل (Calendar Table)', 'أعمدة نصية مكررة', 'رسوم دائرية فقط'],
-        correct: 1,
-        note: 'جدول التاريخ (Calendar Table) المتصل بنموذج Star Schema أساسي لدوال Time Intelligence.'
-      }
+    const QUIZ_QUESTIONS = [
+      { q: "ما المعادلة الصحيحة لتنظيف الكود الخام في B2 وتوحيده بأحرف كبيرة؟",
+        options: ["=TRIM(B2)", "=UPPER(TRIM(CLEAN(B2)))", "=PROPER(LEFT(B2,3))"], answer: 1,
+        note: "CLEAN يشيل المحارف غير المرئية، TRIM يشيل المسافات الزائدة، وUPPER يوحّد الحروف." },
+      { q: "في جدول المخزون، MV-101 و MV-104 كلاهما (ITM-01 زيت طعام). تحذف التكرار بناءً على إيه؟",
+        options: ["اسم الصنف فقط", "رقم الحركة (Transaction ID)", "أي عمود نصي أول"], answer: 1,
+        note: "الحذف باسم الصنف يمسح حركات صحيحة مستقلة؛ المرجع دايمًا رقم الحركة." },
+      { q: "بعد تطبيق =UPPER(TRIM(CLEAN(B2)))، إيه الخطوة التالية لتثبيت النتائج؟",
+        options: ["Copy ثم Paste Values", "Sort Ascending فقط", "تلوين العمود بالأخضر"], answer: 0,
+        note: "تثبيت القيم يمنع تغيّر النتائج عند حذف العمود المساعد أو نقل الشيت." },
+      { q: "لو عمود التاريخ فيه خليط بين 2026/12/01 و 01-12-2026، إيه أسرع مسار لتحويله؟",
+        options: ["Data → Text to Columns → Finish", "Format Cells → General فقط", "Find & Replace للشرطة"], answer: 0,
+        note: "Text to Columns يجبر Excel على إعادة قراءة التواريخ قبل توحيد التنسيق." },
+      { q: "في Power BI، إيه الأساس السليم لحسابات MTD / QTD / YTD؟",
+        options: ["استخدام عمود التاريخ الخام من جدول المبيعات مباشرة", "ربط جدول تقويم (Calendar Table) بنموذج Star Schema", "دمج كل الجداول في شيت واحد"], answer: 1,
+        note: "مقاييس الوقت في DAX تعتمد على جدول تقويم متصل ومستمر." }
     ];
 
-    let qIdx = 0, qScore = 0, qLocked = false;
-    function loadQuestion() {
-      qLocked = false;
-      const item = quizData[qIdx];
-      document.getElementById('quiz-progress-text').textContent = `السؤال ${qIdx + 1} من ${quizData.length}`;
-      document.getElementById('quiz-progress-bar').style.width = `${((qIdx + 1) / quizData.length) * 100}%`;
-      document.getElementById('quiz-question').textContent = item.q;
-      document.getElementById('quiz-feedback').classList.add('hidden');
-      document.getElementById('quiz-next-btn').classList.add('hidden');
-      document.getElementById('quiz-options').innerHTML = item.options.map((opt, i) => `
-        <button type="button" data-i="${i}" class="q-opt text-right p-4 rounded-xl border border-sageBorder bg-sageBg hover:border-emeraldBrand hover:bg-emerald-50 text-xs sm:text-sm font-bold text-forest transition">
-          ${opt}
-        </button>
-      `).join('');
+    let quizIndex = 0, quizScore = 0, quizAnswered = false;
 
-      document.querySelectorAll('.q-opt').forEach(btn => {
-        btn.addEventListener('click', () => {
-          if (qLocked) return;
-          qLocked = true;
-          const chosen = parseInt(btn.dataset.i, 10);
-          const all = document.querySelectorAll('.q-opt');
-          all.forEach(b => b.disabled = true);
-          const fb = document.getElementById('quiz-feedback');
-          if (chosen === item.correct) {
-            qScore++;
-            document.getElementById('quiz-score').textContent = qScore;
-            btn.className = 'q-opt text-right p-4 rounded-xl border-2 border-emeraldBrand bg-emerald-100 text-xs sm:text-sm font-extrabold text-forest';
-            fb.className = 'mt-4 p-4 rounded-xl text-xs sm:text-sm font-bold bg-emerald-50 border border-emeraldBrand/40 text-forest';
-            fb.textContent = `إجابة صحيحة! ${item.note}`;
-          } else {
-            btn.className = 'q-opt text-right p-4 rounded-xl border-2 border-rose-500 bg-rose-50 text-xs sm:text-sm font-extrabold text-rose-800';
-            all[item.correct].className = 'q-opt text-right p-4 rounded-xl border-2 border-emeraldBrand bg-emerald-100 text-xs sm:text-sm font-extrabold text-forest';
-            fb.className = 'mt-4 p-4 rounded-xl text-xs sm:text-sm font-bold bg-rose-50 border border-rose-200 text-rose-800';
-            fb.textContent = `إجابة غير صحيحة. الصواب: "${item.options[item.correct]}". ${item.note}`;
-          }
-          fb.classList.remove('hidden');
-          const nextBtn = document.getElementById('quiz-next-btn');
-          nextBtn.textContent = qIdx === quizData.length - 1 ? 'عرض النتيجة' : 'السؤال التالي';
-          nextBtn.classList.remove('hidden');
+    function renderQuiz() {
+      const qEl = document.getElementById("quiz-question");
+      const optsEl = document.getElementById("quiz-options");
+      const progEl = document.getElementById("quiz-progress");
+      const scoreEl = document.getElementById("quiz-score");
+      const nextBtn = document.getElementById("quiz-next");
+      const doneBox = document.getElementById("quiz-complete");
+      const noteEl = document.getElementById("quiz-note");
+      if (!qEl || !optsEl) return;
+      if (quizIndex >= QUIZ_QUESTIONS.length) {
+        if (doneBox) doneBox.hidden = false;
+        if (nextBtn) nextBtn.disabled = true;
+        return;
+      }
+      const current = QUIZ_QUESTIONS[quizIndex];
+      quizAnswered = false;
+      if (progEl) progEl.textContent = `السؤال ${quizIndex + 1} من ${QUIZ_QUESTIONS.length}`;
+      if (scoreEl) scoreEl.textContent = `النتيجة: ${quizScore}/${QUIZ_QUESTIONS.length}`;
+      if (noteEl) noteEl.textContent = "";
+      if (doneBox) doneBox.hidden = true;
+      if (nextBtn) nextBtn.disabled = true;
+      qEl.textContent = current.q;
+      optsEl.innerHTML = current.options.map((opt, idx) => `<button type="button" class="quiz-opt" data-idx="${idx}">${opt}</button>`).join("");
+      optsEl.querySelectorAll(".quiz-opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (quizAnswered) return;
+          quizAnswered = true;
+          const picked = Number(btn.dataset.idx);
+          const isRight = picked === current.answer;
+          if (isRight) quizScore += 1;
+          btn.classList.add(isRight ? "is-correct" : "is-wrong");
+          if (scoreEl) scoreEl.textContent = `النتيجة: ${quizScore}/${QUIZ_QUESTIONS.length}`;
+          if (noteEl) noteEl.textContent = current.note;
+          if (nextBtn) nextBtn.disabled = false;
         });
       });
     }
 
-    document.getElementById('quiz-next-btn').addEventListener('click', () => {
-      if (qIdx < quizData.length - 1) {
-        qIdx++;
-        loadQuestion();
-      } else {
-        document.getElementById('quiz-content').classList.add('hidden');
-        document.getElementById('quiz-result').classList.remove('hidden');
-        document.getElementById('quiz-result-text').textContent = `نتيجتك النهائية: ${qScore} من ${quizData.length} إجابات صحيحة!`;
-      }
-    });
+    function nextQuizQuestion() { quizIndex += 1; renderQuiz(); }
+    function resetQuiz() { quizIndex = 0; quizScore = 0; quizAnswered = false; renderQuiz(); }
 
-    document.getElementById('quiz-retry-btn').addEventListener('click', () => {
-      qIdx = 0; qScore = 0;
-      document.getElementById('quiz-score').textContent = '0';
-      document.getElementById('quiz-result').classList.add('hidden');
-      document.getElementById('quiz-content').classList.remove('hidden');
-      loadQuestion();
-    });
-    loadQuestion();
+    // Wiring around the supplied logic: buttons, first render, and the progress bar.
+    (function initQuiz() {
+      const nextBtn = document.getElementById('quiz-next');
+      const restartBtn = document.getElementById('quiz-restart');
+      if (nextBtn) nextBtn.addEventListener('click', nextQuizQuestion);
+      if (restartBtn) restartBtn.addEventListener('click', resetQuiz);
+      const progEl = document.getElementById('quiz-progress');
+      const bar = document.getElementById('quiz-progress-bar');
+      if (progEl && bar && window.MutationObserver) {
+        new MutationObserver(() => {
+          const m = (progEl.textContent || '').match(/(\d+)\s*من\s*(\d+)/);
+          if (m) bar.style.width = `${(Number(m[1]) / Number(m[2])) * 100}%`;
+        }).observe(progEl, { childList: true, characterData: true, subtree: true });
+      }
+      renderQuiz();
+    })();
 
     // ==========================================================
     // Interactive Order / WhatsApp Modal
