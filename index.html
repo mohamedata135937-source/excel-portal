@@ -139,8 +139,8 @@
             <label for="sidebar-tool" class="block text-[11px] font-bold text-emerald-200 mb-1">الأداة</label>
             <select id="sidebar-tool" class="w-full rounded-xl bg-forest border border-emeraldBrand/60 text-white text-xs font-bold px-3 py-2 focus:outline-none focus:border-limeBright transition">
               <option value="all">الكل (Excel & Power BI)</option>
-              <option value="Excel">Excel</option>
-              <option value="Power BI">Power BI</option>
+              <option value="excel">Excel</option>
+              <option value="powerbi">Power BI</option>
             </select>
           </div>
 
@@ -149,9 +149,9 @@
             <label for="sidebar-level" class="block text-[11px] font-bold text-emerald-200 mb-1">المستوى</label>
             <select id="sidebar-level" class="w-full rounded-xl bg-forest border border-emeraldBrand/60 text-white text-xs font-bold px-3 py-2 focus:outline-none focus:border-limeBright transition">
               <option value="all">الكل</option>
-              <option value="مبتدئ">مبتدئ</option>
-              <option value="متوسط">متوسط</option>
-              <option value="تطبيقي">تطبيقي</option>
+              <option value="beginner">مبتدئ</option>
+              <option value="intermediate">متوسط</option>
+              <option value="applied">تطبيقي</option>
             </select>
           </div>
 
@@ -160,8 +160,8 @@
             <label for="sidebar-status" class="block text-[11px] font-bold text-emerald-200 mb-1">الحالة</label>
             <select id="sidebar-status" class="w-full rounded-xl bg-forest border border-emeraldBrand/60 text-white text-xs font-bold px-3 py-2 focus:outline-none focus:border-limeBright transition">
               <option value="all">الكل</option>
-              <option value="منشور">منشور</option>
-              <option value="قادم قريبًا">قادم قريبًا</option>
+              <option value="published">منشور</option>
+              <option value="upcoming">قادم قريبًا</option>
             </select>
           </div>
         </div>
@@ -383,15 +383,15 @@
           <div class="flex flex-wrap items-center justify-between gap-3 bi-card rounded-2xl p-3">
             <div class="flex flex-wrap items-center gap-2">
               <button data-status-tab="all" class="status-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition bg-forest text-limeBright">الكل</button>
-              <button data-status-tab="منشور" class="status-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition bg-sageBg text-forest hover:bg-emerald-50">منشور</button>
-              <button data-status-tab="قادم قريبًا" class="status-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition bg-sageBg text-forest hover:bg-emerald-50">قادم قريبًا</button>
+              <button data-status-tab="published" class="status-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition bg-sageBg text-forest hover:bg-emerald-50">منشور</button>
+              <button data-status-tab="upcoming" class="status-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition bg-sageBg text-forest hover:bg-emerald-50">قادم قريبًا</button>
             </div>
             <div id="lessons-count" class="text-xs font-bold text-gray-500 px-2">عرض 26 من 26 درس</div>
           </div>
 
           <!-- Lessons Grid -->
           <div id="lessons-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-          <article class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
+          <article data-tool-key="excel" data-level-key="beginner" data-status-key="published" class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5">
@@ -411,7 +411,7 @@
               <a href="https://www.youtube.com/watch?v=ahNYSqpkfVU" data-video-url="https://www.youtube.com/watch?v=ahNYSqpkfVU" target="_blank" rel="noopener" class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-emeraldBrand text-white hover:bg-forest transition">مشاهدة الدرس</a>
             </div>
           </article>
-          <article class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
+          <article data-tool-key="excel" data-level-key="beginner" data-status-key="published" class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5">
@@ -431,7 +431,7 @@
               <a href="https://www.youtube.com/watch?v=sI84z_25liA" data-video-url="https://www.youtube.com/watch?v=sI84z_25liA" target="_blank" rel="noopener" class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-emeraldBrand text-white hover:bg-forest transition">مشاهدة الدرس</a>
             </div>
           </article>
-          <article class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
+          <article data-tool-key="excel" data-level-key="beginner" data-status-key="published" class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5">
@@ -451,7 +451,7 @@
               <a href="https://www.youtube.com/watch?v=DmT-gxzbnYk" data-video-url="https://www.youtube.com/watch?v=DmT-gxzbnYk" target="_blank" rel="noopener" class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-emeraldBrand text-white hover:bg-forest transition">مشاهدة الدرس</a>
             </div>
           </article>
-          <article class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
+          <article data-tool-key="excel" data-level-key="beginner" data-status-key="published" class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5">
@@ -471,7 +471,7 @@
               <a href="https://www.youtube.com/watch?v=ZxNlTx2D1gg" data-video-url="https://www.youtube.com/watch?v=ZxNlTx2D1gg" target="_blank" rel="noopener" class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-emeraldBrand text-white hover:bg-forest transition">مشاهدة الدرس</a>
             </div>
           </article>
-          <article class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
+          <article data-tool-key="excel" data-level-key="beginner" data-status-key="published" class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5">
@@ -491,7 +491,7 @@
               <a href="https://www.youtube.com/shorts/Ifl-i2JRq1k" data-video-url="https://www.youtube.com/shorts/Ifl-i2JRq1k" target="_blank" rel="noopener" class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-emeraldBrand text-white hover:bg-forest transition">مشاهدة الدرس</a>
             </div>
           </article>
-          <article class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
+          <article data-tool-key="excel" data-level-key="beginner" data-status-key="published" class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5">
@@ -511,7 +511,7 @@
               <a href="https://www.youtube.com/shorts/cA295wy8iYM" data-video-url="https://www.youtube.com/shorts/cA295wy8iYM" target="_blank" rel="noopener" class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-emeraldBrand text-white hover:bg-forest transition">مشاهدة الدرس</a>
             </div>
           </article>
-          <article class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
+          <article data-tool-key="excel" data-level-key="intermediate" data-status-key="published" class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5">
@@ -531,7 +531,7 @@
               <a href="https://www.youtube.com/watch?v=Kuq77MWp1IY" data-video-url="https://www.youtube.com/watch?v=Kuq77MWp1IY" target="_blank" rel="noopener" class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-emeraldBrand text-white hover:bg-forest transition">مشاهدة الدرس</a>
             </div>
           </article>
-          <article class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
+          <article data-tool-key="excel" data-level-key="intermediate" data-status-key="published" class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5">
@@ -551,7 +551,7 @@
               <a href="https://www.youtube.com/shorts/1LurUJHbYPs" data-video-url="https://www.youtube.com/shorts/1LurUJHbYPs" target="_blank" rel="noopener" class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-emeraldBrand text-white hover:bg-forest transition">مشاهدة الدرس</a>
             </div>
           </article>
-          <article class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
+          <article data-tool-key="excel" data-level-key="intermediate" data-status-key="published" class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5">
@@ -571,7 +571,7 @@
               <a href="https://www.youtube.com/watch?v=WKy9cZOkr1E" data-video-url="https://www.youtube.com/watch?v=WKy9cZOkr1E" target="_blank" rel="noopener" class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-emeraldBrand text-white hover:bg-forest transition">مشاهدة الدرس</a>
             </div>
           </article>
-          <article class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
+          <article data-tool-key="excel" data-level-key="intermediate" data-status-key="published" class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5">
@@ -591,7 +591,7 @@
               <a href="https://www.youtube.com/watch?v=moSggP5mXXI" data-video-url="https://www.youtube.com/watch?v=moSggP5mXXI" target="_blank" rel="noopener" class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-emeraldBrand text-white hover:bg-forest transition">مشاهدة الدرس</a>
             </div>
           </article>
-          <article class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
+          <article data-tool-key="excel" data-level-key="intermediate" data-status-key="published" class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5">
@@ -611,7 +611,7 @@
               <a href="https://www.youtube.com/shorts/3As6xSdv9ec" data-video-url="https://www.youtube.com/shorts/3As6xSdv9ec" target="_blank" rel="noopener" class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-emeraldBrand text-white hover:bg-forest transition">مشاهدة الدرس</a>
             </div>
           </article>
-          <article class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
+          <article data-tool-key="excel" data-level-key="beginner" data-status-key="published" class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5">
@@ -631,7 +631,7 @@
               <a href="https://www.youtube.com/watch?v=KEZgWvd-idA" data-video-url="https://www.youtube.com/watch?v=KEZgWvd-idA" target="_blank" rel="noopener" class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-emeraldBrand text-white hover:bg-forest transition">مشاهدة الدرس</a>
             </div>
           </article>
-          <article class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
+          <article data-tool-key="excel" data-level-key="beginner" data-status-key="published" class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5">
@@ -651,7 +651,7 @@
               <a href="https://www.youtube.com/shorts/p09pAuvMxoY" data-video-url="https://www.youtube.com/shorts/p09pAuvMxoY" target="_blank" rel="noopener" class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-emeraldBrand text-white hover:bg-forest transition">مشاهدة الدرس</a>
             </div>
           </article>
-          <article class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
+          <article data-tool-key="excel" data-level-key="beginner" data-status-key="published" class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5">
@@ -671,7 +671,7 @@
               <a href="https://www.youtube.com/shorts/wQs0tTbj5GM" data-video-url="https://www.youtube.com/shorts/wQs0tTbj5GM" target="_blank" rel="noopener" class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-emeraldBrand text-white hover:bg-forest transition">مشاهدة الدرس</a>
             </div>
           </article>
-          <article class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
+          <article data-tool-key="excel" data-level-key="intermediate" data-status-key="published" class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5">
@@ -691,7 +691,7 @@
               <a href="https://www.youtube.com/shorts/dhNzXsjQj1U" data-video-url="https://www.youtube.com/shorts/dhNzXsjQj1U" target="_blank" rel="noopener" class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-emeraldBrand text-white hover:bg-forest transition">مشاهدة الدرس</a>
             </div>
           </article>
-          <article class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
+          <article data-tool-key="excel" data-level-key="beginner" data-status-key="published" class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5">
@@ -711,7 +711,7 @@
               <a href="https://www.youtube.com/shorts/4H00aD5PaZs" data-video-url="https://www.youtube.com/shorts/4H00aD5PaZs" target="_blank" rel="noopener" class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-emeraldBrand text-white hover:bg-forest transition">مشاهدة الدرس</a>
             </div>
           </article>
-          <article class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
+          <article data-tool-key="excel" data-level-key="beginner" data-status-key="upcoming" class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5">
@@ -731,7 +731,7 @@
               <button type="button" onclick="showToast('هذا الدرس قيد التجهيز وسيتم إضافته قريبًا!')" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-sageBg text-gray-500 border border-sageBorder hover:border-emeraldBrand hover:text-forest transition">قريبًا</button>
             </div>
           </article>
-          <article class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
+          <article data-tool-key="excel" data-level-key="beginner" data-status-key="upcoming" class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5">
@@ -751,7 +751,7 @@
               <button type="button" onclick="showToast('هذا الدرس قيد التجهيز وسيتم إضافته قريبًا!')" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-sageBg text-gray-500 border border-sageBorder hover:border-emeraldBrand hover:text-forest transition">قريبًا</button>
             </div>
           </article>
-          <article class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
+          <article data-tool-key="excel" data-level-key="intermediate" data-status-key="upcoming" class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5">
@@ -771,7 +771,7 @@
               <button type="button" onclick="showToast('هذا الدرس قيد التجهيز وسيتم إضافته قريبًا!')" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-sageBg text-gray-500 border border-sageBorder hover:border-emeraldBrand hover:text-forest transition">قريبًا</button>
             </div>
           </article>
-          <article class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
+          <article data-tool-key="excel" data-level-key="applied" data-status-key="upcoming" class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5">
@@ -791,7 +791,7 @@
               <button type="button" onclick="showToast('هذا الدرس قيد التجهيز وسيتم إضافته قريبًا!')" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-sageBg text-gray-500 border border-sageBorder hover:border-emeraldBrand hover:text-forest transition">قريبًا</button>
             </div>
           </article>
-          <article class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
+          <article data-tool-key="excel" data-level-key="applied" data-status-key="upcoming" class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5">
@@ -811,7 +811,7 @@
               <button type="button" onclick="showToast('هذا الدرس قيد التجهيز وسيتم إضافته قريبًا!')" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-sageBg text-gray-500 border border-sageBorder hover:border-emeraldBrand hover:text-forest transition">قريبًا</button>
             </div>
           </article>
-          <article class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
+          <article data-tool-key="excel" data-level-key="applied" data-status-key="upcoming" class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5">
@@ -831,7 +831,7 @@
               <button type="button" onclick="showToast('هذا الدرس قيد التجهيز وسيتم إضافته قريبًا!')" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-sageBg text-gray-500 border border-sageBorder hover:border-emeraldBrand hover:text-forest transition">قريبًا</button>
             </div>
           </article>
-          <article class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
+          <article data-tool-key="powerbi" data-level-key="beginner" data-status-key="upcoming" class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5">
@@ -851,7 +851,7 @@
               <button type="button" onclick="showToast('هذا الدرس قيد التجهيز وسيتم إضافته قريبًا!')" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-sageBg text-gray-500 border border-sageBorder hover:border-emeraldBrand hover:text-forest transition">قريبًا</button>
             </div>
           </article>
-          <article class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
+          <article data-tool-key="powerbi" data-level-key="intermediate" data-status-key="upcoming" class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5">
@@ -871,7 +871,7 @@
               <button type="button" onclick="showToast('هذا الدرس قيد التجهيز وسيتم إضافته قريبًا!')" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-sageBg text-gray-500 border border-sageBorder hover:border-emeraldBrand hover:text-forest transition">قريبًا</button>
             </div>
           </article>
-          <article class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
+          <article data-tool-key="powerbi" data-level-key="intermediate" data-status-key="upcoming" class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5">
@@ -891,7 +891,7 @@
               <button type="button" onclick="showToast('هذا الدرس قيد التجهيز وسيتم إضافته قريبًا!')" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-sageBg text-gray-500 border border-sageBorder hover:border-emeraldBrand hover:text-forest transition">قريبًا</button>
             </div>
           </article>
-          <article class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
+          <article data-tool-key="powerbi" data-level-key="applied" data-status-key="upcoming" class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5">
@@ -1170,8 +1170,11 @@
           id: 'excel-data-entry',
           title: 'إدخال البيانات وأنواعها في إكسل | ليه الصفر بيختفي والتاريخ بيتقلب',
           tool: 'Excel',
+          toolKey: 'excel',
           level: 'مبتدئ',
+          levelKey: 'beginner',
           status: 'منشور',
+          statusKey: 'published',
           type: 'أساسيات',
           desc: 'الطريقة الصحيحة لتنظيم وإدخال البيانات داخل إكسل، وليه الصفر بيختفي والتاريخ بيتقلب، وإزاي تتجنب الغلطات دي قبل أي تحليل.',
           videoUrl: 'https://www.youtube.com/watch?v=ahNYSqpkfVU',
@@ -1181,8 +1184,11 @@
           id: 'excel-start-sum',
           title: 'ابدأ إكسل صح من أول مرة: الخلية والصف والعمود ودالة الجمع (SUM)',
           tool: 'Excel',
+          toolKey: 'excel',
           level: 'مبتدئ',
+          levelKey: 'beginner',
           status: 'منشور',
+          statusKey: 'published',
           type: 'أساسيات',
           desc: 'أول خطوة في إكسل: إزاي تتعامل مع الخلية والصف والعمود وتجمع أول عمود أرقام من غير أخطاء.',
           videoUrl: 'https://www.youtube.com/watch?v=sI84z_25liA',
@@ -1192,8 +1198,11 @@
           id: 'excel-five-functions',
           title: 'خمس دوال إكسل تحل جدولك: المتوسط والأكبر والأصغر والعد (AVERAGE, MAX, MIN, COUNT, COUNTA)',
           tool: 'Excel',
+          toolKey: 'excel',
           level: 'مبتدئ',
+          levelKey: 'beginner',
           status: 'منشور',
+          statusKey: 'published',
           type: 'درس عملي',
           desc: 'خمس دوال بتغطي أغلب أسئلة أي جدول: المتوسط، الأكبر، الأصغر، العد، وعد الخلايا غير الفارغة.',
           videoUrl: 'https://www.youtube.com/watch?v=DmT-gxzbnYk',
@@ -1203,8 +1212,11 @@
           id: 'if-basics',
           title: 'دالة IF في إكسل | خلي إكسل يقرر بدالك: ناجح ولا راسب خطوة بخطوة',
           tool: 'Excel',
+          toolKey: 'excel',
           level: 'مبتدئ',
+          levelKey: 'beginner',
           status: 'منشور',
+          statusKey: 'published',
           type: 'درس عملي',
           desc: 'شرح عملي لدالة IF من الصفر: الشرط، النتيجة لو صح، والنتيجة لو غلط، على مثال درجات ناجح وراسب.',
           videoUrl: 'https://www.youtube.com/watch?v=ZxNlTx2D1gg',
@@ -1214,8 +1226,11 @@
           id: 'if-and-or-short',
           title: 'دالة IF في إكسل: شرطين في دالة واحدة (AND, OR)',
           tool: 'Excel',
+          toolKey: 'excel',
           level: 'مبتدئ',
+          levelKey: 'beginner',
           status: 'منشور',
+          statusKey: 'published',
           type: 'YouTube Short',
           desc: 'ملخص سريع لدمج شرطين داخل دالة IF بدل ما تكتب معادلات متكررة (AND, OR).',
           videoUrl: 'https://www.youtube.com/shorts/Ifl-i2JRq1k',
@@ -1225,8 +1240,11 @@
           id: 'if-quotes-short',
           title: 'غلطة علامات التنصيص اللي بتكسر دالة IF',
           tool: 'Excel',
+          toolKey: 'excel',
           level: 'مبتدئ',
+          levelKey: 'beginner',
           status: 'منشور',
+          statusKey: 'published',
           type: 'YouTube Short',
           desc: 'غلطة صغيرة في علامات التنصيص بتخلي دالة IF ترجع خطأ أو نتيجة غلط — وإزاي تتأكد إنها مظبوطة.',
           videoUrl: 'https://www.youtube.com/shorts/cA295wy8iYM',
@@ -1236,8 +1254,11 @@
           id: 'sumif-sumifs-countif',
           title: 'تجميع مبيعات المنتجات في إكسل خطوة بخطوة (SUMIF, SUMIFS, COUNTIF)',
           tool: 'Excel',
+          toolKey: 'excel',
           level: 'متوسط',
+          levelKey: 'intermediate',
           status: 'منشور',
+          statusKey: 'published',
           type: 'درس عملي',
           desc: 'تجميع المبيعات بشرط واحد وأكتر من شرط، وعدّ الصفوف المطابقة، على جدول مبيعات منتجات حقيقي.',
           videoUrl: 'https://www.youtube.com/watch?v=Kuq77MWp1IY',
@@ -1247,8 +1268,11 @@
           id: 'sumifs-zero-short',
           title: 'الغلطة اللي بتخلي SUMIFS تطلع صفر — إزاي تصلحها في ثواني',
           tool: 'Excel',
+          toolKey: 'excel',
           level: 'متوسط',
+          levelKey: 'intermediate',
           status: 'منشور',
+          statusKey: 'published',
           type: 'YouTube Short',
           desc: 'أشهر سبب لرجوع SUMIFS بصفر: نوع البيانات أو المسافات المخفية — والحل السريع.',
           videoUrl: 'https://www.youtube.com/shorts/1LurUJHbYPs',
@@ -1258,8 +1282,11 @@
           id: 'text-functions',
           title: 'دوال النصوص في إكسل: قص الكلام ونضفه (LEN, LEFT, RIGHT, MID, TRIM)',
           tool: 'Excel',
+          toolKey: 'excel',
           level: 'متوسط',
+          levelKey: 'intermediate',
           status: 'منشور',
+          statusKey: 'published',
           type: 'درس عملي',
           desc: 'قص أجزاء من النص، معرفة طوله، وتنضيف المسافات الزائدة قبل أي مطابقة أو بحث.',
           videoUrl: 'https://www.youtube.com/watch?v=WKy9cZOkr1E',
@@ -1269,8 +1296,11 @@
           id: 'vlookup-na',
           title: 'VLOOKUP بيرجع #N/A؟ السبب والحل الصحيح خطوة بخطوة',
           tool: 'Excel',
+          toolKey: 'excel',
           level: 'متوسط',
+          levelKey: 'intermediate',
           status: 'منشور',
+          statusKey: 'published',
           type: 'درس عملي',
           desc: 'أسباب خطأ #N/A في VLOOKUP: المسافات، نوع البيانات، ورقم العمود — وإزاي تحلها بشكل نهائي.',
           videoUrl: 'https://www.youtube.com/watch?v=moSggP5mXXI',
@@ -1280,8 +1310,11 @@
           id: 'vlookup-error-short',
           title: 'VLOOKUP بتطلع لك خطأ؟ السبب في الرقم الأخير',
           tool: 'Excel',
+          toolKey: 'excel',
           level: 'متوسط',
+          levelKey: 'intermediate',
           status: 'منشور',
+          statusKey: 'published',
           type: 'YouTube Short',
           desc: 'ملخص سريع لسبب رجوع VLOOKUP بخطأ وطريقة اختيار الأعمدة صح.',
           videoUrl: 'https://www.youtube.com/shorts/3As6xSdv9ec',
@@ -1291,8 +1324,11 @@
           id: 'number-format',
           title: 'من 19415 لـ 19,415 ج.م: تنسيق الأرقام والعملة في إكسل',
           tool: 'Excel',
+          toolKey: 'excel',
           level: 'مبتدئ',
+          levelKey: 'beginner',
           status: 'منشور',
+          statusKey: 'published',
           type: 'درس عملي',
           desc: 'تنسيق الأرقام والعملة والنِسب في إكسل، والفرق بين شكل الرقم وقيمته الحقيقية.',
           videoUrl: 'https://www.youtube.com/watch?v=KEZgWvd-idA',
@@ -1302,8 +1338,11 @@
           id: 'merged-cells-short',
           title: 'الخلايا المدمجة موقّفة الفرز والفلتر؟',
           tool: 'Excel',
+          toolKey: 'excel',
           level: 'مبتدئ',
+          levelKey: 'beginner',
           status: 'منشور',
+          statusKey: 'published',
           type: 'YouTube Short',
           desc: 'اعرف السبب وراء توقف Sort & Filter داخل الجدول بسبب الخلايا المدمجة (Merged Cells) وكيف تحلها في ثوانٍ.',
           videoUrl: 'https://www.youtube.com/shorts/p09pAuvMxoY',
@@ -1313,8 +1352,11 @@
           id: 'green-triangle-short',
           title: 'ازاي تشيل المثلث الأخضر من خلايا الإكسل نهائيًا؟ (من الإعدادات)',
           tool: 'Excel',
+          toolKey: 'excel',
           level: 'مبتدئ',
+          levelKey: 'beginner',
           status: 'منشور',
+          statusKey: 'published',
           type: 'YouTube Short',
           desc: 'المثلث الأخضر معناه إن الرقم مخزّن كنص — والحل من إعدادات إكسل نفسه في خطوتين.',
           videoUrl: 'https://www.youtube.com/shorts/wQs0tTbj5GM',
@@ -1324,8 +1366,11 @@
           id: 'dollar-sign-short',
           title: 'ليه أول صف بس بيطلع صح؟ | علامة الدولار في إكسل',
           tool: 'Excel',
+          toolKey: 'excel',
           level: 'متوسط',
+          levelKey: 'intermediate',
           status: 'منشور',
+          statusKey: 'published',
           type: 'YouTube Short',
           desc: 'الفرق بين المراجع النسبية والمطلقة، وليه علامة الدولار هي اللي تثبّت الخلية أثناء السحب.',
           videoUrl: 'https://www.youtube.com/shorts/dhNzXsjQj1U',
@@ -1335,8 +1380,11 @@
           id: 'sumif-short',
           title: 'دالة SUMIF في إكسل: إجمالي مبيعات منتج واحد في ثانية',
           tool: 'Excel',
+          toolKey: 'excel',
           level: 'مبتدئ',
+          levelKey: 'beginner',
           status: 'منشور',
+          statusKey: 'published',
           type: 'YouTube Short',
           desc: 'أسرع طريقة لجمع مبيعات منتج واحد من جدول كبير بدالة SUMIF.',
           videoUrl: 'https://www.youtube.com/shorts/4H00aD5PaZs',
@@ -1347,8 +1395,11 @@
           id: 'excel-quick-cleaning',
           title: 'التنظيف السريع للبيانات (TRIM / CLEAN / Text to Columns)',
           tool: 'Excel',
+          toolKey: 'excel',
           level: 'مبتدئ',
+          levelKey: 'beginner',
           status: 'قادم قريبًا',
+          statusKey: 'upcoming',
           type: 'درس + شورت',
           desc: 'إزالة المسافات الزائدة والأحرف غير المرئية وتقسيم الأعمدة بسرعة قبل التحليل.',
           videoUrl: '',
@@ -1358,8 +1409,11 @@
           id: 'excel-conditional-tables',
           title: 'التنسيق الشرطي والجداول الذكية (Ctrl+T)',
           tool: 'Excel',
+          toolKey: 'excel',
           level: 'مبتدئ',
+          levelKey: 'beginner',
           status: 'قادم قريبًا',
+          statusKey: 'upcoming',
           type: 'درس عملي',
           desc: 'تحويل النطاقات إلى جداول ديناميكية (Excel Tables) وتلوين القيم تلقائيًا بالتنسيق الشرطي.',
           videoUrl: '',
@@ -1369,8 +1423,11 @@
           id: 'excel-xlookup-iferror',
           title: 'دالة XLOOKUP الحديثة ومعالجة الأخطاء بـ IFERROR',
           tool: 'Excel',
+          toolKey: 'excel',
           level: 'متوسط',
+          levelKey: 'intermediate',
           status: 'قادم قريبًا',
+          statusKey: 'upcoming',
           type: 'درس + تمرين',
           desc: 'البديل الأقوى لـ VLOOKUP مع إخفاء رسائل الخطأ وإخراج نصوص احترافية بديلة.',
           videoUrl: '',
@@ -1380,8 +1437,11 @@
           id: 'excel-pivot-slicers',
           title: 'الجداول المحورية (Pivot Tables) مع Slicers',
           tool: 'Excel',
+          toolKey: 'excel',
           level: 'تطبيقي',
+          levelKey: 'applied',
           status: 'قادم قريبًا',
+          statusKey: 'upcoming',
           type: 'درس تطبيقي',
           desc: 'بناء ملخصات تفاعلية في دقائق مع أزرار فلترة بصرية (Slicers).',
           videoUrl: '',
@@ -1391,8 +1451,11 @@
           id: 'excel-validation-protect',
           title: 'التحقق من البيانات (Data Validation) وحماية الشيتات',
           tool: 'Excel',
+          toolKey: 'excel',
           level: 'تطبيقي',
+          levelKey: 'applied',
           status: 'قادم قريبًا',
+          statusKey: 'upcoming',
           type: 'درس تطبيقي',
           desc: 'إنشاء قوائم منسدلة تمنع أخطاء الإدخال وحماية المعادلات من الحذف بالخطأ.',
           videoUrl: '',
@@ -1402,8 +1465,11 @@
           id: 'excel-sales-inventory-template',
           title: 'قالب متابعة مبيعات ومخزون شهري',
           tool: 'Excel',
+          toolKey: 'excel',
           level: 'تطبيقي',
+          levelKey: 'applied',
           status: 'قادم قريبًا',
+          statusKey: 'upcoming',
           type: 'قالب متكامل',
           desc: 'مشروع تطبيقي لبناء قالب مبيعات ومخزون كامل مع ملخص أرباح وتنبيهات إعادة الطلب.',
           videoUrl: '',
@@ -1413,8 +1479,11 @@
           id: 'pbi-power-query-olist',
           title: 'الاستيراد وPower Query (Merge Queries لبيانات olist)',
           tool: 'Power BI',
+          toolKey: 'powerbi',
           level: 'مبتدئ',
+          levelKey: 'beginner',
           status: 'قادم قريبًا',
+          statusKey: 'upcoming',
           type: 'سلسلة Olist',
           desc: 'استيراد جداول olist_order_items وolist_products وتنظيفها ودمجها عبر Power Query.',
           videoUrl: '',
@@ -1424,8 +1493,11 @@
           id: 'pbi-calendar-star-schema',
           title: 'بناء Calendar Table وعلاقات Star Schema',
           tool: 'Power BI',
+          toolKey: 'powerbi',
           level: 'متوسط',
+          levelKey: 'intermediate',
           status: 'قادم قريبًا',
+          statusKey: 'upcoming',
           type: 'نمذجة بيانات',
           desc: 'أساس أي نموذج بيانات قوي في Power BI لضمان دقة قياسات الوقت وسرعة التقرير.',
           videoUrl: '',
@@ -1435,8 +1507,11 @@
           id: 'pbi-dax-basics-time',
           title: 'الفروق بين SUM وAVERAGE وDIVIDE وDISTINCTCOUNT وMTD/QTD/YTD',
           tool: 'Power BI',
+          toolKey: 'powerbi',
           level: 'متوسط',
+          levelKey: 'intermediate',
           status: 'قادم قريبًا',
+          statusKey: 'upcoming',
           type: 'DAX عملي',
           desc: 'شرح مبسط لأهم دوال التجميع والوقت في DAX مع أمثلة مباشرة على بيانات المبيعات.',
           videoUrl: '',
@@ -1446,8 +1521,11 @@
           id: 'pbi-kpi-topn-sort',
           title: 'تصميم Vertical KPI Cards ومخططات Top N وSort by Column',
           tool: 'Power BI',
+          toolKey: 'powerbi',
           level: 'تطبيقي',
+          levelKey: 'applied',
           status: 'قادم قريبًا',
+          statusKey: 'upcoming',
           type: 'تصميم داشبورد',
           desc: 'تنظيم مؤشرات الأداء عموديًا، وعرض أعلى الفئات Top N، وترتيب الشهور بشكل صحيح.',
           videoUrl: '',
@@ -1799,6 +1877,19 @@
     // ==========================================================
     // Full Curriculum & Exercise Library (Filter + Search)
     // ==========================================================
+    // Filtering and search read these stable English keys, never the Arabic display text,
+    // so editing any Arabic label can never break the filters.
+    const TOOL_KEYS = { 'Excel': 'excel', 'Power BI': 'powerbi' };
+    const LEVEL_KEYS = { 'مبتدئ': 'beginner', 'متوسط': 'intermediate', 'تطبيقي': 'applied' };
+    const STATUS_KEYS = { 'منشور': 'published', 'قادم قريبًا': 'upcoming' };
+    function lessonKeys(item) {
+      return {
+        toolKey: item.toolKey || TOOL_KEYS[item.tool] || '',
+        levelKey: item.levelKey || LEVEL_KEYS[item.level] || '',
+        statusKey: item.statusKey || STATUS_KEYS[item.status] || ''
+      };
+    }
+
     function renderLessons() {
       const tool = document.getElementById('sidebar-tool').value;
       const level = document.getElementById('sidebar-level').value;
@@ -1813,10 +1904,12 @@
       });
 
       const filtered = CONFIG.LESSONS.filter(item => {
-        const mTool = tool === 'all' || item.tool === tool;
-        const mLevel = level === 'all' || item.level === level;
-        const mStatus = status === 'all' || item.status === status;
-        const mSearch = !query || item.title.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query) || item.tool.toLowerCase().includes(query);
+        const k = lessonKeys(item);
+        const mTool = tool === 'all' || k.toolKey === tool;
+        const mLevel = level === 'all' || k.levelKey === level;
+        const mStatus = status === 'all' || k.statusKey === status;
+        const haystack = [item.title, item.desc, item.tool, item.level, item.status, k.toolKey, k.levelKey, k.statusKey].join(' ').toLowerCase();
+        const mSearch = !query || haystack.indexOf(query) !== -1;
         return mTool && mLevel && mStatus && mSearch;
       });
 
@@ -1829,8 +1922,9 @@
       }
 
       grid.innerHTML = filtered.map(item => {
-        const isPublished = item.status === 'منشور';
-        const isExcel = item.tool === 'Excel';
+        const k = lessonKeys(item);
+        const isPublished = k.statusKey === 'published';
+        const isExcel = k.toolKey === 'excel';
         const toolBadge = isExcel ? 'bg-emerald-100 text-emeraldBrand' : 'bg-lime-100 text-limeBrand';
         const statusBadge = isPublished ? 'bg-forest text-limeBright' : 'bg-sageBg text-gray-600 border border-sageBorder';
 
@@ -1844,7 +1938,7 @@
         }
 
         return `
-          <article class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
+          <article data-tool-key="${k.toolKey}" data-level-key="${k.levelKey}" data-status-key="${k.statusKey}" class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5">
