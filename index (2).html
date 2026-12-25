@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Excel & Power BI | البوابة التعليمية ولوحة البيانات</title>
+  <meta name="description" content="بوابة تعليمية وتفاعلية لتعلم Excel وPower BI، معرض داشبورد Olist، قوالب جاهزة، وركن القصص المصورة." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind Theme Configuration: Enterprise BI / Excel Green -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+          },
+          colors: {
+            forest: '#052E16',
+            forestMid: '#063B22',
+            forestLight: '#0A4D2E',
+            emeraldBrand: '#15803D',
+            limeBrand: '#65A30D',
+            limeBright: '#84CC16',
+            sageBg: '#F4F7F5',
+            sageBorder: '#DDE7E0',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #F4F7F5;
+      color: #052E16;
+    }
+    .bi-card {
+      background: #FFFFFF;
+      border: 1px solid #DDE7E0;
+      box-shadow: 0 2px 12px -2px rgba(5, 46, 22, 0.05);
+    }
+    .bar-anim {
+      transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1), height 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    /* Custom Scrollbar for Dark Green Sidebar */
+    .sidebar-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .sidebar-scroll::-webkit-scrollbar-track {
+      background: #052E16;
+    }
+    .sidebar-scroll::-webkit-scrollbar-thumb {
+      background: #15803D;
+      border-radius: 9999px;
+    }
+    /* Hide scrollbar cleanly where needed */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Keep Latin words and formulas from breaking the RTL flow */
+    .ltr-run { direction: ltr; unicode-bidi: isolate; }
+  </style>
+</head>
+<body class="bg-sageBg text-forest antialiased overflow-x-hidden">
+
+  <!-- Toast Notification (Never use alert/confirm) -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-2.5 bg-forest text-white px-5 py-3 rounded-xl shadow-2xl border border-limeBright/50 transition-all duration-300">
+    <svg class="w-5 h-5 text-limeBright shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+    </svg>
+    <span id="toast-message" class="text-xs sm:text-sm font-bold">تمت العملية بنجاح</span>
+  </div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-black/55 z-40 hidden lg:hidden backdrop-blur-[1px]"></div>
+
+  <div class="flex min-h-screen">
+
+    <!-- ========================================================== -->
+    <!-- 1. RIGHT SIDEBAR (RTL) - Dark Forest Green (#052E16 / #063B22) -->
+    <!-- ========================================================== -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 right-0 z-50 h-screen w-72 sm:w-80 lg:w-72 shrink-0 bg-forest text-white flex flex-col justify-between transition-transform duration-300 translate-x-full lg:translate-x-0 sidebar-scroll overflow-y-auto border-l border-emeraldBrand/25 shadow-2xl">
+      <div class="p-5 space-y-5">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between border-b border-emeraldBrand/30 pb-4">
+          <a href="#top" class="flex items-center gap-3 group">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-limeBright to-emeraldBrand flex items-center justify-center shadow-lg shadow-limeBright/20 shrink-0">
+              <svg class="w-6 h-6 text-forest" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <span class="block text-sm font-black tracking-tight text-white truncate">Excel & Power BI</span>
+              <span class="block text-[11px] font-bold text-limeBright">BI Hub</span>
+            </div>
+          </a>
+          <button id="close-sidebar-btn" class="lg:hidden p-2 rounded-lg bg-forestMid text-limeBright hover:bg-emeraldBrand/40 transition" aria-label="إغلاق القائمة">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Global Interactive Filters Panel -->
+        <div class="bg-forestMid rounded-2xl p-4 border border-emeraldBrand/30 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-1.5 text-limeBright text-xs font-extrabold">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 01-.659 1.591l-5.432 5.432a2.25 2.25 0 00-.659 1.591v2.927a2.25 2.25 0 01-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 00-.659-1.591L3.659 7.409A2.25 2.25 0 013 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0112 3z"/>
+              </svg>
+              الفلاتر التفاعلية
+            </span>
+            <button id="reset-filters-btn" type="button" class="text-[10px] font-bold text-emerald-200 hover:text-limeBright underline">إعادة ضبط</button>
+          </div>
+
+          <!-- Period Filter -->
+          <div>
+            <label for="sidebar-period" class="block text-[11px] font-bold text-emerald-200 mb-1">الفترة الزمنية (DAX)</label>
+            <select id="sidebar-period" class="w-full rounded-xl bg-forest border border-emeraldBrand/60 text-white text-xs font-bold px-3 py-2 focus:outline-none focus:border-limeBright transition">
+              <option value="MTD">MTD - الشهري التراكمي</option>
+              <option value="QTD">QTD - الربع سنوي التراكمي</option>
+              <option value="YTD">YTD - السنوي التراكمي</option>
+            </select>
+          </div>
+
+          <!-- Tool Filter -->
+          <div>
+            <label for="sidebar-tool" class="block text-[11px] font-bold text-emerald-200 mb-1">الأداة</label>
+            <select id="sidebar-tool" class="w-full rounded-xl bg-forest border border-emeraldBrand/60 text-white text-xs font-bold px-3 py-2 focus:outline-none focus:border-limeBright transition">
+              <option value="all">الكل (Excel & Power BI)</option>
+              <option value="Excel">Excel</option>
+              <option value="Power BI">Power BI</option>
+            </select>
+          </div>
+
+          <!-- Level Filter -->
+          <div>
+            <label for="sidebar-level" class="block text-[11px] font-bold text-emerald-200 mb-1">المستوى</label>
+            <select id="sidebar-level" class="w-full rounded-xl bg-forest border border-emeraldBrand/60 text-white text-xs font-bold px-3 py-2 focus:outline-none focus:border-limeBright transition">
+              <option value="all">الكل</option>
+              <option value="مبتدئ">مبتدئ</option>
+              <option value="متوسط">متوسط</option>
+              <option value="تطبيقي">تطبيقي</option>
+            </select>
+          </div>
+
+          <!-- Status Filter -->
+          <div>
+            <label for="sidebar-status" class="block text-[11px] font-bold text-emerald-200 mb-1">الحالة</label>
+            <select id="sidebar-status" class="w-full rounded-xl bg-forest border border-emeraldBrand/60 text-white text-xs font-bold px-3 py-2 focus:outline-none focus:border-limeBright transition">
+              <option value="all">الكل</option>
+              <option value="منشور">منشور</option>
+              <option value="قادم قريبًا">قادم قريبًا</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Quick Navigation Links -->
+        <nav aria-label="التنقل الرئيسي" class="space-y-1">
+          <p class="text-[11px] font-bold text-emerald-300/80 px-3 mb-1.5">أقسام الموقع</p>
+          <a href="#bi-kpis" class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emeraldBrand text-white shadow-sm transition">
+            <svg class="w-4 h-4 text-limeBright shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
+            لوحة البيانات (BI)
+          </a>
+          <a href="#olist-dashboard" class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-emerald-100 hover:bg-forestMid hover:text-limeBright transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z"/></svg>
+            معرض داشبورد Olist
+          </a>
+          <a href="#curriculum" class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-emerald-100 hover:bg-forestMid hover:text-limeBright transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+            المسار الكامل للدروس
+          </a>
+          <a href="#failures" class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-emerald-100 hover:bg-forestMid hover:text-limeBright transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+            حالات الفشل الشائعة
+          </a>
+          <a href="#services" class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-emerald-100 hover:bg-forestMid hover:text-limeBright transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
+            الخدمات والقوالب
+          </a>
+          <a href="#quiz" class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-emerald-100 hover:bg-forestMid hover:text-limeBright transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/></svg>
+            الاختبار السريع
+          </a>
+          <a href="#stories" class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-emerald-100 hover:bg-forestMid hover:text-limeBright transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 01-1.125-1.125M3.375 19.5h7.5c.621 0 1.125-.504 1.125-1.125m-9.75 0V5.625m0 12.75v-1.5c0-.621.504-1.125 1.125-1.125m18.375 2.625V5.625m0 12.75c0 .621-.504 1.125-1.125 1.125m1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125m0 3.75h-7.5A1.125 1.125 0 0112 18.375m9.75-12.75c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125m19.5 0v1.5c0 .621-.504 1.125-1.125 1.125M2.25 5.625v1.5c0 .621.504 1.125 1.125 1.125m0 0h17.25m-17.25 0h7.5c.621 0 1.125.504 1.125 1.125M3.375 8.25c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125m17.25-3.75h-7.5c-.621 0-1.125.504-1.125 1.125m8.625-1.125c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125"/></svg>
+            ركن القصص المصورة
+          </a>
+          <a href="#channels" class="nav-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-emerald-100 hover:bg-forestMid hover:text-limeBright transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg>
+            تواصل / روابط القنوات
+          </a>
+        </nav>
+
+        <!-- Sidebar Prominent Lime CTA Button -->
+        <button onclick="openOrderModal('لوحات تحكم Power BI & DAX متكاملة')" class="w-full py-3 px-4 rounded-xl bg-limeBright text-forest font-black text-xs sm:text-sm hover:bg-lime-400 active:scale-[0.98] transition shadow-lg shadow-limeBright/25 flex items-center justify-center gap-2">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+          </svg>
+          اطلب داشبورد / قالب مخصص
+        </button>
+      </div>
+
+      <!-- Sidebar Footer Links (Populated dynamically from CONFIG) -->
+      <div class="p-4 border-t border-emeraldBrand/30 bg-forestMid/70">
+        <p class="text-[11px] font-bold text-emerald-200 mb-2">روابط سريعة:</p>
+        <div id="sidebar-social-links" class="grid grid-cols-3 gap-2"></div>
+      </div>
+    </aside>
+
+    <!-- ========================================================== -->
+    <!-- MAIN CONTENT WRAPPER -->
+    <!-- ========================================================== -->
+    <div id="top" class="flex-1 min-w-0 flex flex-col">
+
+      <!-- 2. Top Header & Hero Bar -->
+      <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-sageBorder px-4 sm:px-6 lg:px-8 py-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <!-- Mobile Drawer Toggle Button -->
+            <button id="open-sidebar-btn" class="lg:hidden p-2.5 rounded-xl bg-forest text-limeBright hover:bg-emeraldBrand transition shrink-0" aria-label="فتح القائمة الجانبية">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+              </svg>
+            </button>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 class="text-base sm:text-xl font-black text-forest truncate">Excel & Power BI</h1>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emeraldBrand text-[10px] sm:text-[11px] font-extrabold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-limeBright animate-pulse"></span>
+                  الدروس والقنوات محدّثة
+                </span>
+              </div>
+              <p class="text-[11px] sm:text-xs font-semibold text-gray-500 truncate mt-0.5">دروس عملية، ملفات تمرين، ومعرض داشبورد Power BI بواجهة Enterprise BI</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Period Quick Toggle -->
+            <div class="flex items-center bg-sageBg p-1 rounded-xl border border-sageBorder">
+              <button data-period="MTD" class="period-btn px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-forest text-limeBright shadow-sm">MTD</button>
+              <button data-period="QTD" class="period-btn px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition text-forest hover:text-emeraldBrand">QTD</button>
+              <button data-period="YTD" class="period-btn px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition text-forest hover:text-emeraldBrand">YTD</button>
+            </div>
+            <!-- Prominent Lime CTA Button -->
+            <button onclick="openOrderModal('لوحات تحكم Power BI & DAX متكاملة')" class="px-3.5 sm:px-4 py-2 rounded-xl bg-limeBright text-forest text-xs font-black hover:bg-lime-400 active:scale-[0.98] transition shadow-md shadow-limeBright/25 flex items-center gap-1.5">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+              </svg>
+              <span>اطلب داشبورد / قالب مخصص</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="p-4 sm:p-6 lg:p-8 space-y-10 flex-1 max-w-[1440px] w-full mx-auto">
+
+        <!-- 3. KPI Cards Row -->
+        <section id="bi-kpis" class="scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <h2 class="text-sm sm:text-base font-black text-forest">ملخص الأداء الرئيسي (Olist BI Demo)</h2>
+              <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[10px] font-extrabold">نموذج تجريبي</span>
+            </div>
+            <span id="period-badge" class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emeraldBrand">الفترة: الشهري التراكمي (MTD)</span>
+          </div>
+          <div id="kpi-row" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+        </section>
+
+        <!-- 4. Interactive Charts Section (Olist Power BI Portfolio Demo) -->
+        <section id="olist-dashboard" class="space-y-5 scroll-mt-24">
+          <!-- Row 1: Line Chart + Donut Chart -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Line Chart -->
+            <div class="lg:col-span-7 bi-card rounded-2xl p-5 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="text-base font-extrabold text-forest flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emeraldBrand flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
+                    </span>
+                    تطور المبيعات والطلبات بمرور الوقت
+                  </h3>
+                  <p class="text-xs font-semibold text-gray-500 mt-0.5">نموذج تجريبي لمحاكاة <code class="text-emeraldBrand font-bold">olist_order_items_dataset</code></p>
+                </div>
+                <span id="line-trend-badge" class="text-xs font-extrabold text-limeBrand bg-lime-100 px-2.5 py-1 rounded-full shrink-0">▲ +12.5%</span>
+              </div>
+              <div id="line-chart-container" class="w-full h-52 flex items-end"></div>
+            </div>
+
+            <!-- Donut Chart -->
+            <div class="lg:col-span-5 bi-card rounded-2xl p-5 flex flex-col justify-between">
+              <div>
+                <h3 class="text-base font-extrabold text-forest flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg bg-lime-100 text-limeBrand flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z"/><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z"/></svg>
+                  </span>
+                  توزيع المساهمة حسب الفئة
+                </h3>
+                <p class="text-xs font-semibold text-gray-500 mt-0.5">نسبة كل فئة منتجات (نموذج تجريبي)</p>
+              </div>
+              <div class="flex flex-col sm:flex-row items-center justify-center gap-6 my-4">
+                <div id="donut-chart-container" class="relative w-40 h-40 shrink-0"></div>
+                <div id="donut-legend" class="space-y-2 text-xs font-bold w-full sm:w-auto"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: Vertical Bar Chart + Top N Horizontal Ranked Chart -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Vertical Bar Chart -->
+            <div class="lg:col-span-5 bi-card rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="text-base font-extrabold text-forest">المبيعات حسب المنطقة / الشريحة</h3>
+                  <p class="text-xs font-semibold text-gray-500 mt-0.5">مقارنة تجريبية بين أهم المناطق</p>
+                </div>
+                <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-sageBg text-forest border border-sageBorder">4 مناطق</span>
+              </div>
+              <div id="region-bars" class="h-52 flex items-end justify-around gap-3 pt-6 pb-2 border-b border-sageBorder"></div>
+            </div>
+
+            <!-- Horizontal Top N Ranked Chart -->
+            <div class="lg:col-span-7 bi-card rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="text-base font-extrabold text-forest">أعلى الفئات تحقيقًا للربح (Top N)</h3>
+                  <p class="text-xs font-semibold text-gray-500 mt-0.5">مبني على ربط <code class="text-emeraldBrand font-bold">olist_products_dataset</code> (نموذج تجريبي)</p>
+                </div>
+                <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-forest text-limeBright">Top 6</span>
+              </div>
+              <div id="topn-horizontal-bars" class="space-y-3.5"></div>
+            </div>
+          </div>
+
+          <!-- Collapsible DAX Measures Explanation Panel with Copy Code Buttons -->
+          <div class="bi-card rounded-2xl overflow-hidden">
+            <button id="toggle-dax-btn" type="button" class="w-full px-5 py-4 flex items-center justify-between bg-forest text-white hover:bg-forestMid transition">
+              <div class="flex items-center gap-2.5 text-right">
+                <span class="px-2 py-1 rounded-lg bg-limeBright/20 text-limeBright font-black text-xs shrink-0">DAX</span>
+                <span class="text-xs sm:text-sm font-extrabold">شرح معادلات DAX المستخدمة في التقرير (مع زر نسخ الكود)</span>
+              </div>
+              <svg id="dax-chevron" class="w-5 h-5 text-limeBright transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+              </svg>
+            </button>
+            <div id="dax-panel" class="p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 bg-white">
+              <!-- Populated dynamically from JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Full Curriculum & Exercise Library -->
+        <section id="curriculum" class="space-y-5 scroll-mt-24">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div>
+              <span class="inline-block text-[11px] font-extrabold text-emeraldBrand bg-emerald-100 px-3 py-1 rounded-full mb-2">خارطة الطريق التعليمية</span>
+              <h2 class="text-xl sm:text-2xl font-black text-forest">المسار الكامل للدروس والتمارين</h2>
+              <p class="text-xs sm:text-sm font-semibold text-gray-500 mt-0.5">تصفّح الدروس المنشورة والقادمة قريبًا، مع البحث والفلترة حسب الأداة والمستوى والحالة.</p>
+            </div>
+
+            <!-- Search Input -->
+            <div class="relative w-full lg:w-80">
+              <input id="lesson-search" type="search" placeholder="ابحث عن درس أو دالة (مثل SUMIFS, DAX)..." class="w-full rounded-xl bg-white border border-sageBorder pr-10 pl-4 py-2.5 text-xs sm:text-sm font-semibold text-forest focus:outline-none focus:border-emeraldBrand shadow-sm transition" />
+              <svg class="w-4 h-4 text-gray-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Quick Filter Bar + Counter -->
+          <div class="flex flex-wrap items-center justify-between gap-3 bi-card rounded-2xl p-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <button data-status-tab="all" class="status-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition bg-forest text-limeBright">الكل</button>
+              <button data-status-tab="منشور" class="status-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition bg-sageBg text-forest hover:bg-emerald-50">منشور</button>
+              <button data-status-tab="قادم قريبًا" class="status-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition bg-sageBg text-forest hover:bg-emerald-50">قادم قريبًا</button>
+            </div>
+            <div id="lessons-count" class="text-xs font-bold text-gray-500 px-2">عرض 0 درس</div>
+          </div>
+
+          <!-- Lessons Grid -->
+          <div id="lessons-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- 6. Common Failures Corner (Accordion) -->
+        <section id="failures" class="space-y-5 scroll-mt-24">
+          <div>
+            <span class="inline-block text-[11px] font-extrabold text-amber-800 bg-amber-100 px-3 py-1 rounded-full mb-2">أخطاء تتكرر كثيرًا</span>
+            <h2 class="text-xl sm:text-2xl font-black text-forest">حالات الفشل الشائعة وحلولها</h2>
+            <p class="text-xs sm:text-sm font-semibold text-gray-500 mt-0.5">اضغط على أي مشكلة لمعرفة سببها والطريقة الصحيحة لتفاديها في Power BI.</p>
+          </div>
+
+          <div class="space-y-3" id="failures-accordion">
+            <!-- Populated via JS -->
+          </div>
+        </section>
+
+        <!-- 7. Services & Ready Templates -->
+        <section id="services" class="space-y-5 scroll-mt-24">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <span class="inline-block text-[11px] font-extrabold text-forest bg-limeBright px-3 py-1 rounded-full mb-2">خدمات تحليل البيانات</span>
+              <h2 class="text-xl sm:text-2xl font-black text-forest">الخدمات والقوالب الجاهزة</h2>
+              <p class="text-xs sm:text-sm font-semibold text-gray-500 mt-0.5">اختر الخدمة المناسبة واطلبها مباشرة عبر نموذج واتساب التفاعلي.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Card 1: Excel Templates -->
+            <article class="bi-card rounded-2xl p-6 flex flex-col justify-between border-t-4 border-t-emeraldBrand hover:-translate-y-1 hover:shadow-xl transition">
+              <div>
+                <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emeraldBrand flex items-center justify-center mb-4">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 01-1.125-1.125M3.375 19.5h7.5c.621 0 1.125-.504 1.125-1.125m-9.75 0V5.625m0 12.75v-1.5c0-.621.504-1.125 1.125-1.125m18.375 2.625V5.625m0 12.75c0 .621-.504 1.125-1.125 1.125m1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125m0 3.75h-7.5A1.125 1.125 0 0112 18.375m9.75-12.75c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125m19.5 0v1.5c0 .621-.504 1.125-1.125 1.125"/>
+                  </svg>
+                </div>
+                <span class="text-[11px] font-extrabold text-emeraldBrand bg-emerald-50 px-2.5 py-1 rounded-lg">Excel</span>
+                <h3 class="text-lg font-black text-forest mt-3 mb-2">قوالب وشيتات Excel مخصصة (مبيعات، مخزون، متابعة)</h3>
+                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">شيتات نظيفة ومنظمة بدوال ديناميكية، قوائم منسدلة، وملخصات تلقائية بدون تعقيد.</p>
+                <ul class="space-y-2 text-xs font-bold text-forest mb-6">
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-limeBright"></span>بدون خلايا مدمجة تعيق الفرز والفلتر</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-limeBright"></span>تنبيهات شرطية ولوحة ملخص شهرية</li>
+                </ul>
+              </div>
+              <button onclick="openOrderModal('قوالب وشيتات Excel مخصصة (مبيعات، مخزون، متابعة)')" class="w-full py-3 rounded-xl bg-forest text-limeBright text-xs sm:text-sm font-black hover:bg-emeraldBrand hover:text-white transition shadow-md">
+                اطلب قالب Excel
+              </button>
+            </article>
+
+            <!-- Card 2: Power BI & DAX (Featured) -->
+            <article class="rounded-2xl p-6 flex flex-col justify-between bg-forest text-white border-t-4 border-t-limeBright relative overflow-hidden hover:-translate-y-1 hover:shadow-2xl transition shadow-xl">
+              <div class="absolute -top-10 -left-10 w-32 h-32 rounded-full bg-limeBright/10 pointer-events-none"></div>
+              <div class="relative">
+                <div class="flex items-center justify-between mb-4">
+                  <div class="w-12 h-12 rounded-2xl bg-limeBright text-forest flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z"/>
+                    </svg>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-limeBright text-forest text-[10px] font-black">الأكثر طلبًا</span>
+                </div>
+                <span class="text-[11px] font-extrabold text-limeBright">Power BI & DAX</span>
+                <h3 class="text-lg font-black text-white mt-2 mb-2">لوحات تحكم Power BI & DAX متكاملة</h3>
+                <p class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed mb-4">تحويل بياناتك الخام إلى داشبورد تفاعلي احترافي مع مقاييس MTD / QTD / YTD وTop N.</p>
+                <ul class="space-y-2 text-xs font-bold text-emerald-50 mb-6">
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-limeBright"></span>تنظيف البيانات ونمذجة Star Schema</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-limeBright"></span>تصميم بصري احترافي وتقارير واضحة</li>
+                </ul>
+              </div>
+              <button onclick="openOrderModal('لوحات تحكم Power BI & DAX متكاملة')" class="relative w-full py-3 rounded-xl bg-limeBright text-forest text-xs sm:text-sm font-black hover:bg-lime-400 transition shadow-lg shadow-limeBright/25">
+                اطلب داشبورد الآن
+              </button>
+            </article>
+
+            <!-- Card 3: 1-on-1 Session -->
+            <article class="bi-card rounded-2xl p-6 flex flex-col justify-between border-t-4 border-t-limeBrand hover:-translate-y-1 hover:shadow-xl transition">
+              <div>
+                <div class="w-12 h-12 rounded-2xl bg-lime-100 text-limeBrand flex items-center justify-center mb-4">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/>
+                  </svg>
+                </div>
+                <span class="text-[11px] font-extrabold text-limeBrand bg-lime-50 px-2.5 py-1 rounded-lg">جلسة مباشرة</span>
+                <h3 class="text-lg font-black text-forest mt-3 mb-2">جلسة تأسيس 1-on-1 أو مراجعة مشروع</h3>
+                <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">جلسة عملية مخصصة لحل مشكلة في ملفك، أو مراجعة معادلات DAX، أو تأسيس طريقك في التحليل.</p>
+                <ul class="space-y-2 text-xs font-bold text-forest mb-6">
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-limeBright"></span>تطبيق مباشر خطوة بخطوة على ملفك</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-limeBright"></span>ملاحظات عملية وخطة استكمال واضحة</li>
+                </ul>
+              </div>
+              <button onclick="openOrderModal('جلسة تأسيس 1-on-1 أو مراجعة مشروع')" class="w-full py-3 rounded-xl bg-sageBg text-forest border border-emeraldBrand/40 text-xs sm:text-sm font-black hover:bg-forest hover:text-limeBright transition">
+                احجز جلستك
+              </button>
+            </article>
+          </div>
+        </section>
+
+        <!-- 9. Interactive Quick Quiz (5 Questions) -->
+        <section id="quiz" class="bi-card rounded-2xl p-5 sm:p-8 scroll-mt-24">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div>
+              <span class="inline-block text-[11px] font-extrabold text-emeraldBrand bg-emerald-100 px-3 py-1 rounded-full mb-1.5">اختبر معلوماتك</span>
+              <h2 class="text-xl font-black text-forest">اختبار سريع في Excel & Power BI</h2>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span id="quiz-progress-text" class="text-xs font-bold text-gray-500">السؤال 1 من 5</span>
+              <span class="px-3 py-1.5 rounded-xl bg-forest text-limeBright text-xs font-extrabold">النتيجة: <span id="quiz-score">0</span>/5</span>
+            </div>
+          </div>
+
+          <div class="w-full h-2.5 rounded-full bg-sageBg overflow-hidden mb-6 border border-sageBorder">
+            <div id="quiz-progress-bar" class="h-full bg-gradient-to-l from-forest via-emeraldBrand to-limeBright rounded-full transition-all duration-300" style="width: 20%"></div>
+          </div>
+
+          <div id="quiz-content">
+            <h3 id="quiz-question" class="text-base sm:text-lg font-extrabold text-forest mb-4 leading-snug"></h3>
+            <div id="quiz-options" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            <div id="quiz-feedback" class="hidden mt-4 p-4 rounded-xl text-xs sm:text-sm font-bold leading-relaxed"></div>
+            <div class="mt-5 flex justify-end">
+              <button id="quiz-next-btn" type="button" class="hidden px-6 py-2.5 rounded-xl bg-forest text-limeBright text-sm font-extrabold hover:bg-emeraldBrand hover:text-white transition shadow-md">السؤال التالي</button>
+            </div>
+          </div>
+
+          <div id="quiz-result" class="hidden text-center py-6 space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-forest text-limeBright flex items-center justify-center shadow-lg">
+              <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0"/></svg>
+            </div>
+            <h3 class="text-xl font-black text-forest">ممتاز! أنهيت الاختبار السريع</h3>
+            <p id="quiz-result-text" class="text-sm font-bold text-emeraldBrand"></p>
+            <button id="quiz-retry-btn" type="button" class="px-6 py-2.5 rounded-xl bg-forest text-limeBright text-sm font-extrabold hover:bg-emeraldBrand hover:text-white transition">إعادة الاختبار</button>
+          </div>
+        </section>
+
+        <!-- 10. Animated Stories Corner (No human photos, stylized SVG banners) -->
+        <section id="stories" class="space-y-5 scroll-mt-24">
+          <div>
+            <span class="inline-block text-[11px] font-extrabold text-emeraldBrand bg-emerald-100 px-3 py-1 rounded-full mb-2">أعمال التحريك والقصص</span>
+            <h2 class="text-xl sm:text-2xl font-black text-forest">ركن القصص المصورة</h2>
+            <p class="text-xs sm:text-sm font-semibold text-gray-500 mt-0.5">حلقات «حُرّاس السطوح» و«أدغال البكسل» — كل حلقة بلينك مباشر على يوتيوب.</p>
+          </div>
+
+          <div id="stories-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Populated dynamically from CONFIG.STORIES -->
+          </div>
+        </section>
+
+        <!-- 11. Channels & Contact Section -->
+        <section id="channels" class="bi-card rounded-2xl p-6 sm:p-8 scroll-mt-24">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div>
+              <span class="inline-block text-[11px] font-extrabold text-limeBrand bg-lime-100 px-3 py-1 rounded-full mb-2">تواصل ومتابعة</span>
+              <h2 class="text-xl font-black text-forest">روابط القنوات والتواصل المباشر</h2>
+              <p class="text-xs sm:text-sm font-semibold text-gray-500 mt-1">تابع القنوات، أو كلّمني مباشرة على واتساب أو الإيميل.</p>
+            </div>
+            <div id="channels-buttons" class="flex flex-wrap gap-3">
+              <!-- Populated dynamically from CONFIG.SOCIAL_LINKS -->
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="bg-forest text-emerald-100 px-4 sm:px-6 lg:px-8 py-6 mt-6 border-t border-emeraldBrand/30">
+        <div class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-semibold text-center sm:text-right">
+          <span>© 2026 بوابة <strong class="text-limeBright">Excel & Power BI</strong> — محمد عطا (Mohamed Ata)</span>
+          <span class="text-emerald-300/80">البيانات المعروضة في لوحة Olist BI هي أرقام تجريبية لأغراض العرض</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ========================================================== -->
+  <!-- 8. INTERACTIVE ORDER / WHATSAPP MODAL -->
+  <!-- ========================================================== -->
+  <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white rounded-3xl shadow-2xl border border-sageBorder w-full max-w-lg max-h-[92vh] overflow-y-auto">
+      <div class="bg-forest text-white p-5 sm:p-6 flex items-center justify-between rounded-t-3xl">
+        <div>
+          <span class="text-[11px] font-bold text-limeBright block">Excel & Power BI</span>
+          <h3 id="modal-title" class="text-lg font-black mt-0.5">اطلب داشبورد أو قالب مخصص</h3>
+        </div>
+        <button id="close-modal-btn" type="button" class="p-2 rounded-xl bg-forestMid text-limeBright hover:bg-emeraldBrand hover:text-white transition" aria-label="إغلاق النافذة">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Order Form -->
+      <form id="order-form" class="p-5 sm:p-6 space-y-4">
+        <div>
+          <label for="order-name" class="block text-xs font-extrabold text-forest mb-1.5">الاسم <span class="text-rose-500">*</span></label>
+          <input id="order-name" type="text" required placeholder="مثال: أحمد محمد" class="w-full rounded-xl bg-sageBg border border-sageBorder px-4 py-2.5 text-sm font-semibold text-forest focus:outline-none focus:border-emeraldBrand focus:bg-white transition" />
+        </div>
+
+        <div>
+          <label for="order-service" class="block text-xs font-extrabold text-forest mb-1.5">نوع الخدمة <span class="text-rose-500">*</span></label>
+          <select id="order-service" class="w-full rounded-xl bg-sageBg border border-sageBorder px-4 py-2.5 text-sm font-bold text-forest focus:outline-none focus:border-emeraldBrand focus:bg-white transition">
+            <option value="قوالب وشيتات Excel مخصصة (مبيعات، مخزون، متابعة)">قوالب وشيتات Excel مخصصة (مبيعات، مخزون، متابعة)</option>
+            <option value="لوحات تحكم Power BI & DAX متكاملة">لوحات تحكم Power BI & DAX متكاملة</option>
+            <option value="جلسة تأسيس 1-on-1 أو مراجعة مشروع">جلسة تأسيس 1-on-1 أو مراجعة مشروع</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="order-details" class="block text-xs font-extrabold text-forest mb-1.5">تفاصيل المشروع / المطلوب <span class="text-rose-500">*</span></label>
+          <textarea id="order-details" rows="3" required placeholder="اشرح باختصار طبيعة بياناتك أو المؤشرات التي تحتاجها..." class="w-full rounded-xl bg-sageBg border border-sageBorder px-4 py-2.5 text-sm font-semibold text-forest focus:outline-none focus:border-emeraldBrand focus:bg-white transition resize-none"></textarea>
+        </div>
+
+        <div>
+          <label for="order-budget" class="block text-xs font-extrabold text-forest mb-1.5">الميزانية التقريبية (اختياري)</label>
+          <input id="order-budget" type="text" placeholder="مثال: 1000 - 2000 جنيه مصري أو غير محدد" class="w-full rounded-xl bg-sageBg border border-sageBorder px-4 py-2.5 text-sm font-semibold text-forest focus:outline-none focus:border-emeraldBrand focus:bg-white transition" />
+        </div>
+
+        <!-- Live WhatsApp Message Preview -->
+        <div>
+          <span class="block text-[11px] font-extrabold text-gray-500 mb-1.5">معاينة رسالة واتساب المباشرة:</span>
+          <pre id="live-wa-preview" class="whitespace-pre-wrap font-cairo text-xs font-bold text-forest bg-sageBg border border-sageBorder rounded-xl p-3.5 leading-relaxed"></pre>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <button id="copy-wa-btn" type="button" class="py-3 px-4 rounded-xl bg-sageBg border border-emeraldBrand/40 text-forest text-xs sm:text-sm font-black hover:bg-forest hover:text-limeBright transition flex items-center justify-center gap-2">
+            نسخ الرسالة
+          </button>
+          <button type="submit" class="py-3 px-4 rounded-xl bg-limeBright text-forest text-xs sm:text-sm font-black hover:bg-lime-400 active:scale-[0.98] transition shadow-lg shadow-limeBright/25 flex items-center justify-center gap-2">
+            إرسال عبر واتساب
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================== -->
+  <!-- JAVASCRIPT: CENTRAL CONFIG & INTERACTIVE LOGIC -->
+  <!-- ========================================================== -->
+  <script>
+    // فقط غيّر الرقم هنا بصيغة دولية بدون + أو مسافات (مثال: 201012345678)
+    const WHATSAPP_NUMBER = '201142730650';
+    const WHATSAPP_DISPLAY_NUMBER = '01142730650';
+
+    // الكائن المركزي CONFIG: عدّل الروابط والملفات هنا فقط بدون لمس HTML
+    const CONFIG = {
+      WHATSAPP_NUMBER: WHATSAPP_NUMBER,
+      WHATSAPP_DISPLAY_NUMBER: WHATSAPP_DISPLAY_NUMBER,
+      SOCIAL_LINKS: [
+        { key: 'yt-excel', label: 'YouTube — Excel & Power BI', short: 'YT-BI', url: 'https://www.youtube.com/@excelpowerbibeginners', note: 'قناة Excel & Power BI للمبتدئين' },
+        { key: 'yt-cartoon', label: 'YouTube — الكرتون', short: 'YT-Story', url: 'https://www.youtube.com/@AdghalAlPixel', note: 'قناة أدغال البكسل' },
+        { key: 'tiktok-cartoon', label: 'TikTok — الكرتون', short: 'TikTok', url: 'https://www.tiktok.com/@adghalalpixel', note: 'تيك توك أدغال البكسل' },
+        { key: 'tiktok-excel', label: 'TikTok — الإكسل', short: 'TikTok-X', url: 'https://www.tiktok.com/@excelpowerbibegginer3', note: 'تيك توك قناة الإكسل' },
+        { key: 'instagram-cartoon', label: 'Instagram — الكرتون', short: 'IG', url: 'https://www.instagram.com/adghalalpixel', note: 'إنستجرام أدغال البكسل' },
+        { key: 'instagram-excel', label: 'Instagram — الإكسل', short: 'IG-X', url: 'https://www.instagram.com/excelpowerbibeginners2', note: 'إنستجرام قناة الإكسل' },
+        { key: 'whatsapp', label: `واتساب (${WHATSAPP_DISPLAY_NUMBER})`, short: 'WA', url: `https://wa.me/${WHATSAPP_NUMBER}`, note: 'تواصل مباشر عبر واتساب' },
+        { key: 'email', label: 'البريد الإلكتروني', short: 'Email', url: 'mailto:mohamedata135937@gmail.com', note: 'mohamedata135937@gmail.com' },
+      ],
+      LESSONS: [
+        // --- الدروس المنشورة (Published) ---
+        {
+          id: 'excel-data-entry',
+          title: 'إدخال البيانات وأنواعها في إكسل | ليه الصفر بيختفي والتاريخ بيتقلب',
+          tool: 'Excel',
+          level: 'مبتدئ',
+          status: 'منشور',
+          type: 'أساسيات',
+          desc: 'الطريقة الصحيحة لتنظيم وإدخال البيانات داخل إكسل، وليه الصفر بيختفي والتاريخ بيتقلب، وإزاي تتجنب الغلطات دي قبل أي تحليل.',
+          videoUrl: 'https://www.youtube.com/watch?v=ahNYSqpkfVU',
+          fileUrl: ''
+        },
+        {
+          id: 'excel-start-sum',
+          title: 'خلية وصف وعمود وSUM: ابدأ إكسل صح من أول مرة',
+          tool: 'Excel',
+          level: 'مبتدئ',
+          status: 'منشور',
+          type: 'أساسيات',
+          desc: 'أول خطوة في إكسل: إزاي تتعامل مع الخلية والصف والعمود وتجمع أول عمود أرقام بدالة SUM من غير أخطاء.',
+          videoUrl: 'https://www.youtube.com/watch?v=sI84z_25liA',
+          fileUrl: ''
+        },
+        {
+          id: 'excel-five-functions',
+          title: '5 دوال إكسل تحل جدولك: AVERAGE وMAX وCOUNT وMIN وCOUNTA',
+          tool: 'Excel',
+          level: 'مبتدئ',
+          status: 'منشور',
+          type: 'درس عملي',
+          desc: 'خمس دوال بتغطي أغلب أسئلة أي جدول: المتوسط، الأكبر، الأصغر، العد، وعد الخلايا غير الفارغة.',
+          videoUrl: 'https://www.youtube.com/watch?v=DmT-gxzbnYk',
+          fileUrl: ''
+        },
+        {
+          id: 'if-basics',
+          title: 'دالة IF في إكسل | خلي إكسل يقرر بدالك: ناجح ولا راسب خطوة بخطوة',
+          tool: 'Excel',
+          level: 'مبتدئ',
+          status: 'منشور',
+          type: 'درس عملي',
+          desc: 'شرح عملي لدالة IF من الصفر: الشرط، النتيجة لو صح، والنتيجة لو غلط، على مثال درجات ناجح وراسب.',
+          videoUrl: 'https://www.youtube.com/watch?v=ZxNlTx2D1gg',
+          fileUrl: ''
+        },
+        {
+          id: 'if-and-or-short',
+          title: 'دالة IF في إكسل: AND وOR في دالة واحدة',
+          tool: 'Excel',
+          level: 'مبتدئ',
+          status: 'منشور',
+          type: 'YouTube Short',
+          desc: 'ملخص سريع لدمج شرطين داخل دالة IF باستخدام AND وOR بدل ما تكتب معادلات متكررة.',
+          videoUrl: 'https://www.youtube.com/shorts/Ifl-i2JRq1k',
+          fileUrl: ''
+        },
+        {
+          id: 'if-quotes-short',
+          title: 'غلطة علامات التنصيص اللي بتكسر دالة IF',
+          tool: 'Excel',
+          level: 'مبتدئ',
+          status: 'منشور',
+          type: 'YouTube Short',
+          desc: 'غلطة صغيرة في علامات التنصيص بتخلي دالة IF ترجع خطأ أو نتيجة غلط — وإزاي تتأكد إنها مظبوطة.',
+          videoUrl: 'https://www.youtube.com/shorts/cA295wy8iYM',
+          fileUrl: ''
+        },
+        {
+          id: 'sumif-sumifs-countif',
+          title: 'SUMIF و SUMIFS و COUNTIF | تجميع مبيعات المنتجات في إكسل خطوة بخطوة',
+          tool: 'Excel',
+          level: 'متوسط',
+          status: 'منشور',
+          type: 'درس عملي',
+          desc: 'تجميع المبيعات بشرط واحد وأكتر من شرط، وعدّ الصفوف المطابقة، على جدول مبيعات منتجات حقيقي.',
+          videoUrl: 'https://www.youtube.com/watch?v=Kuq77MWp1IY',
+          fileUrl: ''
+        },
+        {
+          id: 'sumifs-zero-short',
+          title: 'الغلطة اللي بتخلي SUMIFS تطلع صفر في إكسل | إزاي تصلحها في ثواني',
+          tool: 'Excel',
+          level: 'متوسط',
+          status: 'منشور',
+          type: 'YouTube Short',
+          desc: 'أشهر سبب لرجوع SUMIFS بصفر: نوع البيانات أو المسافات المخفية — والحل السريع.',
+          videoUrl: 'https://www.youtube.com/shorts/1LurUJHbYPs',
+          fileUrl: ''
+        },
+        {
+          id: 'text-functions',
+          title: 'دوال النصوص في إكسل | LEN و LEFT و RIGHT و MID و TRIM: قص الكلام ونضفه',
+          tool: 'Excel',
+          level: 'متوسط',
+          status: 'منشور',
+          type: 'درس عملي',
+          desc: 'قص أجزاء من النص، معرفة طوله، وتنضيف المسافات الزائدة قبل أي مطابقة أو بحث.',
+          videoUrl: 'https://www.youtube.com/watch?v=WKy9cZOkr1E',
+          fileUrl: ''
+        },
+        {
+          id: 'vlookup-na',
+          title: 'VLOOKUP بيرجع #N/A؟ السبب والحل الصحيح خطوة بخطوة',
+          tool: 'Excel',
+          level: 'متوسط',
+          status: 'منشور',
+          type: 'درس عملي',
+          desc: 'أسباب خطأ #N/A في VLOOKUP: المسافات، نوع البيانات، ورقم العمود — وإزاي تحلها بشكل نهائي.',
+          videoUrl: 'https://www.youtube.com/watch?v=moSggP5mXXI',
+          fileUrl: ''
+        },
+        {
+          id: 'vlookup-error-short',
+          title: 'VLOOKUP بتطلع لك خطأ؟ السبب في الرقم الأخير',
+          tool: 'Excel',
+          level: 'متوسط',
+          status: 'منشور',
+          type: 'YouTube Short',
+          desc: 'ملخص سريع لسبب رجوع VLOOKUP بخطأ وطريقة اختيار الأعمدة صح.',
+          videoUrl: 'https://www.youtube.com/shorts/3As6xSdv9ec',
+          fileUrl: ''
+        },
+        {
+          id: 'number-format',
+          title: 'من 19415 لـ 19,415 ج.م: تنسيق الأرقام والعملة في إكسل',
+          tool: 'Excel',
+          level: 'مبتدئ',
+          status: 'منشور',
+          type: 'درس عملي',
+          desc: 'تنسيق الأرقام والعملة والنِسب في إكسل، والفرق بين شكل الرقم وقيمته الحقيقية.',
+          videoUrl: 'https://www.youtube.com/watch?v=KEZgWvd-idA',
+          fileUrl: ''
+        },
+        {
+          id: 'merged-cells-short',
+          title: 'الخلايا المدمجة موقّفة الفرز والفلتر؟',
+          tool: 'Excel',
+          level: 'مبتدئ',
+          status: 'منشور',
+          type: 'YouTube Short',
+          desc: 'اعرف السبب وراء توقف Sort & Filter داخل الجدول بسبب الخلايا المدمجة (Merged Cells) وكيف تحلها في ثوانٍ.',
+          videoUrl: 'https://www.youtube.com/shorts/p09pAuvMxoY',
+          fileUrl: ''
+        },
+        {
+          id: 'green-triangle-short',
+          title: 'ازاي تشيل المثلث الأخضر من خلايا الإكسل نهائيًا؟ (من الإعدادات)',
+          tool: 'Excel',
+          level: 'مبتدئ',
+          status: 'منشور',
+          type: 'YouTube Short',
+          desc: 'المثلث الأخضر معناه إن الرقم مخزّن كنص — والحل من إعدادات إكسل نفسه في خطوتين.',
+          videoUrl: 'https://www.youtube.com/shorts/wQs0tTbj5GM',
+          fileUrl: ''
+        },
+        {
+          id: 'dollar-sign-short',
+          title: 'ليه أول صف بس بيطلع صح؟ | علامة الدولار في إكسل',
+          tool: 'Excel',
+          level: 'متوسط',
+          status: 'منشور',
+          type: 'YouTube Short',
+          desc: 'الفرق بين المراجع النسبية والمطلقة، وليه علامة الدولار هي اللي تثبّت الخلية أثناء السحب.',
+          videoUrl: 'https://www.youtube.com/shorts/dhNzXsjQj1U',
+          fileUrl: ''
+        },
+        {
+          id: 'sumif-short',
+          title: 'دالة SUMIF في إكسل: إجمالي مبيعات منتج واحد في ثانية',
+          tool: 'Excel',
+          level: 'مبتدئ',
+          status: 'منشور',
+          type: 'YouTube Short',
+          desc: 'أسرع طريقة لجمع مبيعات منتج واحد من جدول كبير بدالة SUMIF.',
+          videoUrl: 'https://www.youtube.com/shorts/4H00aD5PaZs',
+          fileUrl: ''
+        },
+        // --- الدروس القادمة قريبًا (Upcoming Roadmap) ---
+        {
+          id: 'excel-quick-cleaning',
+          title: 'التنظيف السريع للبيانات (TRIM / CLEAN / Text to Columns)',
+          tool: 'Excel',
+          level: 'مبتدئ',
+          status: 'قادم قريبًا',
+          type: 'درس + شورت',
+          desc: 'إزالة المسافات الزائدة والأحرف غير المرئية وتقسيم الأعمدة بسرعة قبل التحليل.',
+          videoUrl: '',
+          fileUrl: ''
+        },
+        {
+          id: 'excel-conditional-tables',
+          title: 'التنسيق الشرطي والجداول الذكية (Ctrl+T)',
+          tool: 'Excel',
+          level: 'مبتدئ',
+          status: 'قادم قريبًا',
+          type: 'درس عملي',
+          desc: 'تحويل النطاقات إلى جداول ديناميكية (Excel Tables) وتلوين القيم تلقائيًا بالتنسيق الشرطي.',
+          videoUrl: '',
+          fileUrl: ''
+        },
+        {
+          id: 'excel-xlookup-iferror',
+          title: 'دالة XLOOKUP الحديثة ومعالجة الأخطاء بـ IFERROR',
+          tool: 'Excel',
+          level: 'متوسط',
+          status: 'قادم قريبًا',
+          type: 'درس + تمرين',
+          desc: 'البديل الأقوى لـ VLOOKUP مع إخفاء رسائل الخطأ وإخراج نصوص احترافية بديلة.',
+          videoUrl: '',
+          fileUrl: ''
+        },
+        {
+          id: 'excel-pivot-slicers',
+          title: 'الجداول المحورية (Pivot Tables) مع Slicers',
+          tool: 'Excel',
+          level: 'تطبيقي',
+          status: 'قادم قريبًا',
+          type: 'درس تطبيقي',
+          desc: 'بناء ملخصات تفاعلية في دقائق مع أزرار فلترة بصرية (Slicers).',
+          videoUrl: '',
+          fileUrl: ''
+        },
+        {
+          id: 'excel-validation-protect',
+          title: 'التحقق من البيانات (Data Validation) وحماية الشيتات',
+          tool: 'Excel',
+          level: 'تطبيقي',
+          status: 'قادم قريبًا',
+          type: 'درس تطبيقي',
+          desc: 'إنشاء قوائم منسدلة تمنع أخطاء الإدخال وحماية المعادلات من الحذف بالخطأ.',
+          videoUrl: '',
+          fileUrl: ''
+        },
+        {
+          id: 'excel-sales-inventory-template',
+          title: 'قالب متابعة مبيعات ومخزون شهري',
+          tool: 'Excel',
+          level: 'تطبيقي',
+          status: 'قادم قريبًا',
+          type: 'قالب متكامل',
+          desc: 'مشروع تطبيقي لبناء قالب مبيعات ومخزون كامل مع ملخص أرباح وتنبيهات إعادة الطلب.',
+          videoUrl: '',
+          fileUrl: ''
+        },
+        {
+          id: 'pbi-power-query-olist',
+          title: 'الاستيراد وPower Query (Merge Queries لبيانات olist)',
+          tool: 'Power BI',
+          level: 'مبتدئ',
+          status: 'قادم قريبًا',
+          type: 'سلسلة Olist',
+          desc: 'استيراد جداول olist_order_items وolist_products وتنظيفها ودمجها عبر Power Query.',
+          videoUrl: '',
+          fileUrl: ''
+        },
+        {
+          id: 'pbi-calendar-star-schema',
+          title: 'بناء Calendar Table وعلاقات Star Schema',
+          tool: 'Power BI',
+          level: 'متوسط',
+          status: 'قادم قريبًا',
+          type: 'نمذجة بيانات',
+          desc: 'أساس أي نموذج بيانات قوي في Power BI لضمان دقة قياسات الوقت وسرعة التقرير.',
+          videoUrl: '',
+          fileUrl: ''
+        },
+        {
+          id: 'pbi-dax-basics-time',
+          title: 'الفروق بين SUM وAVERAGE وDIVIDE وDISTINCTCOUNT وMTD/QTD/YTD',
+          tool: 'Power BI',
+          level: 'متوسط',
+          status: 'قادم قريبًا',
+          type: 'DAX عملي',
+          desc: 'شرح مبسط لأهم دوال التجميع والوقت في DAX مع أمثلة مباشرة على بيانات المبيعات.',
+          videoUrl: '',
+          fileUrl: ''
+        },
+        {
+          id: 'pbi-kpi-topn-sort',
+          title: 'تصميم Vertical KPI Cards ومخططات Top N وSort by Column',
+          tool: 'Power BI',
+          level: 'تطبيقي',
+          status: 'قادم قريبًا',
+          type: 'تصميم داشبورد',
+          desc: 'تنظيم مؤشرات الأداء عموديًا، وعرض أعلى الفئات Top N، وترتيب الشهور بشكل صحيح.',
+          videoUrl: '',
+          fileUrl: ''
+        }
+      ],
+      STORIES: [
+        {
+          id: 'hurras-al-sutuh',
+          title: 'حُرّاس السطوح',
+          subtitle: 'سلسلة مغامرات متحركة',
+          characters: ['نونة', 'عمر', 'بندق'],
+          gradient: 'from-forest via-forestLight to-emeraldBrand',
+          badgeColor: 'bg-limeBright text-forest',
+          episodes: [
+            { title: 'الجزء ٢ — حلقة كاملة (١:٣١)', tag: 'حلقة كاملة', url: 'https://www.youtube.com/shorts/xqaf7VSUETc' },
+            { title: 'الحلقة ١ — النسخة الكاملة', tag: 'حلقة كاملة', url: 'https://www.youtube.com/shorts/Z0AKQue6ZVE' },
+            { title: 'الحلقة ١ — المفتاح القديم (نسخة قصيرة)', tag: 'YouTube Short', url: 'https://www.youtube.com/shorts/ZCdBHNTPsV4' }
+          ]
+        },
+        {
+          id: 'pixel-jungle',
+          title: 'أدغال البكسل',
+          subtitle: 'مغامرات 3D في غابة رقمية',
+          characters: ['يوسف', 'بِكس', 'كراش'],
+          gradient: 'from-forestMid via-emeraldBrand to-limeBrand',
+          badgeColor: 'bg-white text-forest',
+          episodes: [
+            { title: 'الحلقة ٦', tag: 'حلقة كاملة', url: 'https://www.youtube.com/shorts/jCNCgJG2z6c' },
+            { title: 'الحلقة ٥', tag: 'حلقة كاملة', url: 'https://www.youtube.com/shorts/NBOjmyAzNow' },
+            { title: 'الفيل اللي عطس: القصة الكاملة وإيه اللي حصل بعده', tag: 'حلقة كاملة', url: 'https://www.youtube.com/shorts/rsif5DSyTpo' }
+          ]
+        }
+      ]
+
+    };
+
+    // ==========================================================
+    // UI Helpers: Toast & Copy Utility (No alert/confirm)
+    // ==========================================================
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    function copyTextToClipboard(text, successMsg = 'تم النسخ بنجاح!') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('تعذّر النسخ التلقائي، يمكنك تحديد النص ونسخه يدويًا.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ==========================================================
+    // Mobile Sidebar Drawer
+    // ==========================================================
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    function openSidebar() {
+      sidebar.classList.remove('translate-x-full');
+      backdrop.classList.remove('hidden');
+    }
+    function closeSidebar() {
+      sidebar.classList.add('translate-x-full');
+      backdrop.classList.add('hidden');
+    }
+    document.getElementById('open-sidebar-btn').addEventListener('click', openSidebar);
+    document.getElementById('close-sidebar-btn').addEventListener('click', closeSidebar);
+    backdrop.addEventListener('click', closeSidebar);
+    sidebar.querySelectorAll('a.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth < 1024) closeSidebar();
+      });
+    });
+
+    // ==========================================================
+    // Populate Social Links from CONFIG
+    // ==========================================================
+    document.getElementById('sidebar-social-links').innerHTML = CONFIG.SOCIAL_LINKS.slice(0, 3).map(s => `
+      <a href="${s.url}" target="_blank" rel="noopener" class="text-center py-2 rounded-lg bg-forest hover:bg-emeraldBrand text-[11px] font-bold text-limeBright hover:text-white transition truncate px-1">${s.short}</a>
+    `).join('');
+
+    document.getElementById('channels-buttons').innerHTML = CONFIG.SOCIAL_LINKS.map(s => `
+      <a href="${s.url}" target="${s.url.startsWith('mailto:') ? '_self' : '_blank'}" rel="noopener" class="px-4 py-2.5 rounded-xl bg-forest text-white hover:bg-emeraldBrand text-xs font-extrabold transition flex items-center gap-2 shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-limeBright"></span>
+        ${s.label}
+      </a>
+    `).join('');
+
+    // ==========================================================
+    // BI Dashboard Data & Pure SVG Charts (Olist Demo)
+    // ==========================================================
+    const dashboardData = {
+      MTD: {
+        label: 'الفترة: الشهري التراكمي (MTD)',
+        trend: '▲ +12.5%',
+        kpis: [
+          { en: 'Total Sales', ar: 'إجمالي المبيعات', value: '$142.8K', note: 'نموذج تجريبي • +12.5%' },
+          { en: 'Total Cost', ar: 'إجمالي التكلفة', value: '$91.2K', note: 'نموذج تجريبي • شحن ومنتجات' },
+          { en: 'Avg Item Price', ar: 'متوسط سعر المنتج', value: '$118.40', note: 'نموذج تجريبي • +3.2%' },
+          { en: 'AOV', ar: 'متوسط قيمة الطلب', value: '$156.90', note: 'نموذج تجريبي • +4.8%' }
+        ],
+        line: { labels: ['أسبوع 1', 'أسبوع 2', 'أسبوع 3', 'أسبوع 4'], values: [29, 34, 41, 38] },
+        donut: [
+          { name: 'الصحة والجمال', pct: 38, color: '#052E16' },
+          { name: 'الساعات والهدايا', pct: 32, color: '#15803D' },
+          { name: 'الديكور والمنزل', pct: 16, color: '#65A30D' },
+          { name: 'أخرى', pct: 14, color: '#84CC16' }
+        ],
+        regions: [
+          { name: 'منطقة أ', val: '$48.2K', pct: 95 },
+          { name: 'منطقة ب', val: '$39.6K', pct: 78 },
+          { name: 'منطقة ج', val: '$31.1K', pct: 61 },
+          { name: 'أخرى', val: '$23.9K', pct: 47 }
+        ],
+        topN: [
+          { name: 'الصحة والجمال', profit: '$28,400', pct: 95 },
+          { name: 'الساعات والهدايا', profit: '$24,100', pct: 81 },
+          { name: 'المفروشات والديكور', profit: '$19,750', pct: 66 },
+          { name: 'الرياضة واللياقة', profit: '$15,900', pct: 53 },
+          { name: 'الإلكترونيات', profit: '$13,200', pct: 44 },
+          { name: 'مستلزمات المكتب', profit: '$9,850', pct: 33 }
+        ]
+      },
+      QTD: {
+        label: 'الفترة: الربع سنوي التراكمي (QTD)',
+        trend: '▲ +18.7%',
+        kpis: [
+          { en: 'Total Sales', ar: 'إجمالي المبيعات', value: '$418.5K', note: 'نموذج تجريبي • +18.7%' },
+          { en: 'Total Cost', ar: 'إجمالي التكلفة', value: '$264.9K', note: 'نموذج تجريبي • شحن ومنتجات' },
+          { en: 'Avg Item Price', ar: 'متوسط سعر المنتج', value: '$122.15', note: 'نموذج تجريبي • +5.1%' },
+          { en: 'AOV', ar: 'متوسط قيمة الطلب', value: '$162.40', note: 'نموذج تجريبي • +6.2%' }
+        ],
+        line: { labels: ['شهر 1', 'شهر 2', 'شهر 3', 'الحالي'], values: [95, 118, 134, 142] },
+        donut: [
+          { name: 'الصحة والجمال', pct: 35, color: '#052E16' },
+          { name: 'الديكور والمنزل', pct: 29, color: '#15803D' },
+          { name: 'الساعات والهدايا', pct: 22, color: '#65A30D' },
+          { name: 'أخرى', pct: 14, color: '#84CC16' }
+        ],
+        regions: [
+          { name: 'منطقة أ', val: '$142.5K', pct: 92 },
+          { name: 'منطقة ب', val: '$118.2K', pct: 76 },
+          { name: 'منطقة ج', val: '$89.4K', pct: 58 },
+          { name: 'أخرى', val: '$68.4K', pct: 44 }
+        ],
+        topN: [
+          { name: 'الصحة والجمال', profit: '$84,200', pct: 94 },
+          { name: 'المفروشات والديكور', profit: '$71,800', pct: 80 },
+          { name: 'الساعات والهدايا', profit: '$66,400', pct: 74 },
+          { name: 'الرياضة واللياقة', profit: '$49,100', pct: 55 },
+          { name: 'الإلكترونيات', profit: '$41,500', pct: 46 },
+          { name: 'مستلزمات المكتب', profit: '$28,300', pct: 32 }
+        ]
+      },
+      YTD: {
+        label: 'الفترة: السنوي التراكمي (YTD)',
+        trend: '▲ +31.2%',
+        kpis: [
+          { en: 'Total Sales', ar: 'إجمالي المبيعات', value: '$1.68M', note: 'نموذج تجريبي • +31.2%' },
+          { en: 'Total Cost', ar: 'إجمالي التكلفة', value: '$1.04M', note: 'نموذج تجريبي • شحن ومنتجات' },
+          { en: 'Avg Item Price', ar: 'متوسط سعر المنتج', value: '$127.80', note: 'نموذج تجريبي • +7.9%' },
+          { en: 'AOV', ar: 'متوسط قيمة الطلب', value: '$168.75', note: 'نموذج تجريبي • +9.5%' }
+        ],
+        line: { labels: ['Q1', 'Q2', 'Q3', 'Q4'], values: [310, 390, 445, 540] },
+        donut: [
+          { name: 'الصحة والجمال', pct: 40, color: '#052E16' },
+          { name: 'الساعات والهدايا', pct: 28, color: '#15803D' },
+          { name: 'الديكور والمنزل', pct: 20, color: '#65A30D' },
+          { name: 'أخرى', pct: 12, color: '#84CC16' }
+        ],
+        regions: [
+          { name: 'منطقة أ', val: '$612K', pct: 96 },
+          { name: 'منطقة ب', val: '$498K', pct: 78 },
+          { name: 'منطقة ج', val: '$340K', pct: 53 },
+          { name: 'أخرى', val: '$235K', pct: 37 }
+        ],
+        topN: [
+          { name: 'الصحة والجمال', profit: '$312,000', pct: 96 },
+          { name: 'الساعات والهدايا', profit: '$288,500', pct: 89 },
+          { name: 'المفروشات والديكور', profit: '$246,100', pct: 76 },
+          { name: 'الرياضة واللياقة', profit: '$194,300', pct: 60 },
+          { name: 'الإلكترونيات', profit: '$172,900', pct: 53 },
+          { name: 'مستلزمات المكتب', profit: '$118,400', pct: 36 }
+        ]
+      }
+    };
+
+    function renderLineChart(line) {
+      const maxV = Math.max(...line.values) * 1.2;
+      const w = 420, h = 170, padX = 40, padY = 26;
+      const stepX = (w - padX * 2) / (line.values.length - 1);
+      const points = line.values.map((v, i) => ({
+        x: padX + i * stepX,
+        y: h - padY - (v / maxV) * (h - padY * 2),
+        v,
+        label: line.labels[i]
+      }));
+      const pathD = points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
+      const areaD = `${pathD} L ${points[points.length - 1].x} ${h - padY} L ${points[0].x} ${h - padY} Z`;
+
+      document.getElementById('line-chart-container').innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-full overflow-visible" aria-label="رسم خطي لتطور المبيعات">
+          <defs>
+            <linearGradient id="biLineGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#84CC16" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#15803D" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <path d="${areaD}" fill="url(#biLineGrad)" />
+          <path d="${pathD}" fill="none" stroke="#15803D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+          ${points.map(p => `
+            <circle cx="${p.x}" cy="${p.y}" r="5.5" fill="#052E16" stroke="#84CC16" stroke-width="2.5" />
+            <text x="${p.x}" y="${p.y - 12}" text-anchor="middle" fill="#052E16" font-size="11" font-weight="800">${p.v}K</text>
+            <text x="${p.x}" y="${h - 4}" text-anchor="middle" fill="#4B5563" font-size="11" font-weight="700">${p.label}</text>
+          `).join('')}
+        </svg>
+      `;
+    }
+
+    function renderDonutChart(donut) {
+      const r = 56, c = 2 * Math.PI * r;
+      let offset = 0;
+      const segs = donut.map(item => {
+        const dash = (item.pct / 100) * c;
+        const el = `<circle cx="80" cy="80" r="${r}" fill="transparent" stroke="${item.color}" stroke-width="22" stroke-dasharray="${dash} ${c - dash}" stroke-dashoffset="${-offset}" />`;
+        offset += dash;
+        return el;
+      }).join('');
+
+      document.getElementById('donut-chart-container').innerHTML = `
+        <svg viewBox="0 0 160 160" class="w-full h-full -rotate-90" aria-label="مخطط حلقي لتوزيع الفئات">${segs}</svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+          <span class="text-lg font-black text-forest">100%</span>
+          <span class="text-[10px] font-bold text-gray-500">الإجمالي</span>
+        </div>
+      `;
+
+      document.getElementById('donut-legend').innerHTML = donut.map(item => `
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-sm shrink-0" style="background:${item.color}"></span>
+            <span class="text-forest">${item.name}</span>
+          </div>
+          <span class="text-emeraldBrand font-extrabold">${item.pct}%</span>
+        </div>
+      `).join('');
+    }
+
+    function renderDashboard(period = 'MTD') {
+      const d = dashboardData[period];
+      document.getElementById('period-badge').textContent = d.label;
+      document.getElementById('line-trend-badge').textContent = d.trend;
+      document.getElementById('sidebar-period').value = period;
+
+      document.querySelectorAll('.period-btn').forEach(btn => {
+        btn.className = btn.dataset.period === period
+          ? 'period-btn px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-forest text-limeBright shadow-sm'
+          : 'period-btn px-3 sm:px-3.5 py-1.5 rounded-lg text-xs font-extrabold transition text-forest hover:text-emeraldBrand';
+      });
+
+      document.getElementById('kpi-row').innerHTML = d.kpis.map(k => `
+        <div class="bi-card rounded-2xl p-4 sm:p-5 border-r-4 border-r-emeraldBrand hover:border-r-limeBright transition">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-extrabold text-gray-500 tracking-wide" dir="ltr">${k.en}</span>
+            <span class="w-2 h-2 rounded-full bg-limeBright"></span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-forest my-1" dir="ltr">${k.value}</div>
+          <div class="text-xs font-bold text-emeraldBrand">${k.ar}</div>
+          <div class="text-[11px] font-semibold text-limeBrand mt-1">${k.note}</div>
+        </div>
+      `).join('');
+
+      renderLineChart(d.line);
+      renderDonutChart(d.donut);
+
+      document.getElementById('region-bars').innerHTML = d.regions.map(r => `
+        <div class="flex flex-col items-center justify-end h-full w-full gap-1.5">
+          <span class="text-[11px] font-extrabold text-forest" dir="ltr">${r.val}</span>
+          <div class="w-full max-w-[44px] bg-sageBg rounded-t-xl h-36 flex items-end overflow-hidden border border-sageBorder/60">
+            <div class="bar-anim w-full rounded-t-xl bg-gradient-to-t from-forest via-emeraldBrand to-limeBright" style="height:${r.pct}%"></div>
+          </div>
+          <span class="text-[11px] font-bold text-gray-600">${r.name}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('topn-horizontal-bars').innerHTML = d.topN.map((item, i) => `
+        <div>
+          <div class="flex items-center justify-between text-xs font-bold mb-1">
+            <span class="text-forest"><span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-sageBg text-emeraldBrand font-black ml-1.5">${i + 1}</span>${item.name}</span>
+            <span class="text-forest font-extrabold" dir="ltr">${item.profit}</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-sageBg overflow-hidden">
+            <div class="bar-anim h-full rounded-full bg-gradient-to-l from-forest via-emeraldBrand to-limeBright" style="width:${item.pct}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.querySelectorAll('.period-btn').forEach(btn => btn.addEventListener('click', () => renderDashboard(btn.dataset.period)));
+    document.getElementById('sidebar-period').addEventListener('change', e => renderDashboard(e.target.value));
+    renderDashboard('MTD');
+
+    // ==========================================================
+    // DAX Measures Panel with Copy Buttons
+    // ==========================================================
+    const daxMeasures = [
+      { name: 'Total Sales', code: 'SUM(olist_order_items[price])' },
+      { name: 'Total Cost', code: 'SUM(olist_order_items[freight_value]) + [Base Cost]' },
+      { name: 'Avg Item Price', code: 'AVERAGE(olist_order_items[price])' },
+      { name: 'AOV', code: 'DIVIDE([Total Sales], DISTINCTCOUNT(olist_order_items[order_id]))' },
+      { name: 'Product count', code: 'DISTINCTCOUNT(olist_products[product_id])' },
+      { name: 'MTD', code: "TOTALMTD([Total Sales], 'Calendar'[Date])" },
+      { name: 'QTD', code: "TOTALQTD([Total Sales], 'Calendar'[Date])" },
+      { name: 'YTD', code: "TOTALYTD([Total Sales], 'Calendar'[Date])" }
+    ];
+
+    document.getElementById('dax-panel').innerHTML = daxMeasures.map((m, idx) => `
+      <div class="p-3.5 rounded-xl bg-sageBg border border-sageBorder flex flex-col justify-between gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-extrabold text-emeraldBrand" dir="ltr">${m.name}</span>
+          <button type="button" onclick="copyTextToClipboard(daxMeasures[${idx}].code, 'تم نسخ معادلة ${m.name}!')" class="px-2 py-0.5 rounded-md bg-white border border-sageBorder text-[10px] font-bold text-forest hover:bg-forest hover:text-limeBright transition">نسخ الكود</button>
+        </div>
+        <code class="text-[11px] font-bold text-forest break-all" dir="ltr">${m.code}</code>
+      </div>
+    `).join('');
+
+    document.getElementById('toggle-dax-btn').addEventListener('click', () => {
+      document.getElementById('dax-panel').classList.toggle('hidden');
+      document.getElementById('dax-chevron').classList.toggle('rotate-180');
+    });
+
+    // Wrap Latin words so they stay readable inside RTL sentences
+    function rtlSafe(text) {
+      return String(text).replace(/([A-Za-z][A-Za-z0-9_.#+\/-]*)/g, '<span class="ltr-run">$1</span>');
+    }
+
+    // ==========================================================
+    // Full Curriculum & Exercise Library (Filter + Search)
+    // ==========================================================
+    function renderLessons() {
+      const tool = document.getElementById('sidebar-tool').value;
+      const level = document.getElementById('sidebar-level').value;
+      const status = document.getElementById('sidebar-status').value;
+      const query = document.getElementById('lesson-search').value.trim().toLowerCase();
+
+      // Sync status tab UI
+      document.querySelectorAll('.status-tab-btn').forEach(btn => {
+        btn.className = btn.dataset.statusTab === status
+          ? 'status-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition bg-forest text-limeBright'
+          : 'status-tab-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition bg-sageBg text-forest hover:bg-emerald-50';
+      });
+
+      const filtered = CONFIG.LESSONS.filter(item => {
+        const mTool = tool === 'all' || item.tool === tool;
+        const mLevel = level === 'all' || item.level === level;
+        const mStatus = status === 'all' || item.status === status;
+        const mSearch = !query || item.title.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query) || item.tool.toLowerCase().includes(query);
+        return mTool && mLevel && mStatus && mSearch;
+      });
+
+      document.getElementById('lessons-count').textContent = `عرض ${filtered.length} من ${CONFIG.LESSONS.length} درس`;
+      const grid = document.getElementById('lessons-grid');
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full bi-card rounded-2xl p-8 text-center text-sm font-bold text-gray-500">لا توجد دروس مطابقة للفلاتر أو البحث الحالي.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isPublished = item.status === 'منشور';
+        const isExcel = item.tool === 'Excel';
+        const toolBadge = isExcel ? 'bg-emerald-100 text-emeraldBrand' : 'bg-lime-100 text-limeBrand';
+        const statusBadge = isPublished ? 'bg-forest text-limeBright' : 'bg-sageBg text-gray-600 border border-sageBorder';
+
+        let actionBtn = '';
+        if (!isPublished) {
+          actionBtn = `<button type="button" onclick="showToast('هذا الدرس قيد التجهيز وسيتم إضافته قريبًا!')" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-sageBg text-gray-500 border border-sageBorder hover:border-emeraldBrand hover:text-forest transition">قريبًا</button>`;
+        } else if (item.fileUrl) {
+          actionBtn = `<a href="${item.fileUrl}" data-file-url="${item.fileUrl}" ${item.fileUrl === '#' ? `onclick="event.preventDefault(); showToast('أضف رابط ملف تمرين-SUMIFS-اكسل-للمبتدئين.xlsx داخل CONFIG.LESSONS')"` : ''} class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-forest text-limeBright hover:bg-emeraldBrand hover:text-white transition">تحميل التمرين</a>`;
+        } else {
+          actionBtn = `<a href="${item.videoUrl}" data-video-url="${item.videoUrl}" ${item.videoUrl === '#' ? `onclick="event.preventDefault(); showToast('أضف رابط الفيديو الفعلي داخل CONFIG.LESSONS')"` : 'target="_blank" rel="noopener"'} class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-emeraldBrand text-white hover:bg-forest transition">مشاهدة الدرس</a>`;
+        }
+
+        return `
+          <article class="bi-card rounded-2xl p-5 flex flex-col justify-between hover:-translate-y-0.5 hover:shadow-lg transition">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold ${toolBadge}">${item.tool}</span>
+                  <span class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold ${statusBadge}">${item.status}</span>
+                </div>
+                <span class="text-[11px] font-bold text-gray-500">${item.level}</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-extrabold text-forest leading-snug mb-2">${rtlSafe(item.title)}</h3>
+              <p class="text-xs text-gray-600 leading-relaxed mb-4">${rtlSafe(item.desc)}</p>
+            </div>
+            <div class="pt-3 border-t border-sageBorder space-y-2.5">
+              <div class="flex items-center justify-between text-[11px] font-bold text-gray-500">
+                <span>${item.type}</span>
+                <span>${isPublished ? 'متاح الآن' : 'ضمن الخارطة'}</span>
+              </div>
+              ${actionBtn}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    ['sidebar-tool', 'sidebar-level', 'sidebar-status'].forEach(id => {
+      document.getElementById(id).addEventListener('change', renderLessons);
+    });
+    document.getElementById('lesson-search').addEventListener('input', renderLessons);
+    document.querySelectorAll('.status-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('sidebar-status').value = btn.dataset.statusTab;
+        renderLessons();
+      });
+    });
+    document.getElementById('reset-filters-btn').addEventListener('click', () => {
+      document.getElementById('sidebar-tool').value = 'all';
+      document.getElementById('sidebar-level').value = 'all';
+      document.getElementById('sidebar-status').value = 'all';
+      document.getElementById('lesson-search').value = '';
+      renderDashboard('MTD');
+      renderLessons();
+      showToast('تمت إعادة ضبط جميع الفلاتر.');
+    });
+    renderLessons();
+
+    // ==========================================================
+    // Common Failures Accordion
+    // ==========================================================
+    const failures = [
+      {
+        q: 'ليه Sort by Column بيضرب في Power BI؟',
+        a: 'السبب الأشهر هو وجود قيم مكررة أو عدم وجود علاقة واحد-لواحد (1:1) بين عمود الاسم وعمود الترتيب (مثلاً اسم الشهر وأكثر من رقم شهر مختلف). الحل: تأكد أن لكل قيمة في عمود النص رقم ترتيب فريد واحد فقط داخل جدول التاريخ (Calendar Table).'
+      },
+      {
+        q: 'ليه SUM مع جدول مدموج يطلع رقم غلط (مشكلة التكرار)؟',
+        a: 'عند دمج جدول الطلبات مع جدول آخر يحتوي على عدة صفوف لنفس رقم الطلب (Many-to-Many أو Merge غير مضبوط)، تتكرر قيمة الطلب فيتم جمعها أكثر من مرة. الحل: احتفظ بالجداول مفصولة ضمن نموذج Star Schema واربطها بعلاقة One-to-Many بدل الدمج العشوائي.'
+      },
+      {
+        q: 'إمتى تستخدم Measure وإمتى تستخدم Calculated Column؟',
+        a: 'استخدم Measure لأي حساب رقمي يتغير حسب الفلاتر (مثل Total Sales وAOV وMTD/QTD/YTD) لأنه لا يستهلك مساحة تخزين إضافية. واستخدم Calculated Column فقط عندما تحتاج القيمة لتظهر في Slicer أو Axis أو كتصنيف ثابت لكل صف (مثل فئة عمرية أو نوع عميل).'
+      }
+    ];
+
+    document.getElementById('failures-accordion').innerHTML = failures.map((f, idx) => `
+      <div class="bi-card rounded-2xl overflow-hidden">
+        <button type="button" data-acc="${idx}" class="failure-btn w-full p-5 flex items-center justify-between gap-4 text-right hover:bg-sageBg/70 transition">
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-black text-xs shrink-0">!</span>
+            <span class="text-sm sm:text-base font-extrabold text-forest">${f.q}</span>
+          </div>
+          <svg class="acc-icon w-5 h-5 text-emeraldBrand transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+          </svg>
+        </button>
+        <div class="acc-body ${idx === 0 ? '' : 'hidden'} px-5 pb-5 pt-1 text-xs sm:text-sm font-semibold text-gray-600 leading-relaxed border-t border-sageBorder/60 bg-sageBg/30">
+          ${f.a}
+        </div>
+      </div>
+    `).join('');
+
+    document.querySelectorAll('.failure-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const body = btn.nextElementSibling;
+        const icon = btn.querySelector('.acc-icon');
+        body.classList.toggle('hidden');
+        icon.classList.toggle('rotate-180');
+      });
+    });
+
+    // ==========================================================
+    // Animated Stories Corner (Populated from CONFIG.STORIES)
+    // ==========================================================
+    document.getElementById('stories-grid').innerHTML = CONFIG.STORIES.map(story => `
+      <article class="bi-card rounded-2xl overflow-hidden flex flex-col">
+        <div class="h-36 bg-gradient-to-l ${story.gradient} p-5 flex flex-col justify-between relative overflow-hidden">
+          <!-- Stylized SVG Abstract Icon Banner (No human photos) -->
+          <svg class="absolute left-4 bottom-2 w-28 h-28 text-white/15 pointer-events-none" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M4.5 4.5a3 3 0 00-3 3v9a3 3 0 003 3h8.25a3 3 0 003-3v-9a3 3 0 00-3-3H4.5zM19.94 18.75l-2.69-2.69V7.94l2.69-2.69c.944-.945 2.56-.276 2.56 1.06v11.38c0 1.336-1.616 2.005-2.56 1.06z"/>
+          </svg>
+          <span class="self-start px-3 py-1 rounded-full ${story.badgeColor} text-[11px] font-black">${story.subtitle}</span>
+          <h3 class="text-xl font-black text-white relative z-10">${rtlSafe(story.title)}</h3>
+        </div>
+        <div class="p-5 space-y-4 flex-1 flex flex-col justify-between">
+          <div>
+            <p class="text-[11px] font-extrabold text-gray-500 mb-2">الشخصيات:</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${story.characters.map(c => `<span class="px-2.5 py-1 rounded-lg bg-sageBg border border-sageBorder text-[11px] font-bold text-forest">${c}</span>`).join('')}
+            </div>
+          </div>
+          <div class="space-y-2 pt-3 border-t border-sageBorder">
+            ${story.episodes.map(ep => `
+              <a href="${ep.url}" data-video-url="${ep.url}" ${ep.url === '#' ? `onclick="event.preventDefault(); showToast('أضف رابط الحلقة داخل CONFIG.STORIES')"` : 'target="_blank" rel="noopener"'} class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-sageBg hover:bg-emerald-50 border border-sageBorder hover:border-emeraldBrand transition">
+                <span class="text-xs font-extrabold text-forest">${rtlSafe(ep.title)}</span>
+                <span class="text-[10px] font-bold text-emeraldBrand bg-white px-2 py-0.5 rounded-md border border-sageBorder shrink-0">${ep.tag}</span>
+              </a>
+            `).join('')}
+          </div>
+        </div>
+      </article>
+    `).join('');
+
+    // ==========================================================
+    // Interactive Quick Quiz (5 Questions)
+    // ==========================================================
+    const quizData = [
+      {
+        q: 'ما السبب الرئيسي لتوقف الفرز والفلترة (Sort & Filter) داخل جدول إكسل؟',
+        options: ['تغيير حجم الخط', 'وجود خلايا مدمجة (Merged Cells)', 'استخدام دالة SUM', 'إضافة حدود للجدول'],
+        correct: 1,
+        note: 'الخلايا المدمجة تعيق ترتيب الصفوف وتمنع عمل الفرز والفلترة بشكل صحيح.'
+      },
+      {
+        q: 'أي دالة تُستخدم في Excel للجمع المشروط بناءً على أكثر من شرط؟',
+        options: ['SUM', 'COUNT', 'SUMIFS', 'TRIM'],
+        correct: 2,
+        note: 'دالة SUMIFS مصممة خصيصًا للجمع باستخدام معيارين أو أكثر في نفس الوقت.'
+      },
+      {
+        q: 'لإرجاع 3 نتائج مختلفة في معادلة إكسل واحدة حسب شروط متدرجة نستخدم:',
+        options: ['IF المتداخلة (IF جوه IF)', 'دمج الخلايا', 'الفرز التنازلي', 'حذف الأعمدة'],
+        correct: 0,
+        note: 'استخدام IF داخل IF يسمح بفحص أكثر من شرط وإرجاع 3 نتائج أو أكثر.'
+      },
+      {
+        q: 'في DAX (Power BI)، أي دالة أنسب لحساب AOV لتجنّب خطأ القسمة على صفر؟',
+        options: ['DIVIDE', 'SUM', 'CONCATENATE', 'AVERAGE'],
+        correct: 0,
+        note: 'دالة DIVIDE تنفّذ القسمة بأمان وتتعامل تلقائيًا مع القسمة على صفر.'
+      },
+      {
+        q: 'لضمان دقة قياسات الوقت (MTD / QTD / YTD) في Power BI يُفضّل إنشاء:',
+        options: ['خلايا مدمجة', 'جدول تاريخ مستقل (Calendar Table)', 'أعمدة نصية مكررة', 'رسوم دائرية فقط'],
+        correct: 1,
+        note: 'جدول التاريخ (Calendar Table) المتصل بنموذج Star Schema أساسي لدوال Time Intelligence.'
+      }
+    ];
+
+    let qIdx = 0, qScore = 0, qLocked = false;
+    function loadQuestion() {
+      qLocked = false;
+      const item = quizData[qIdx];
+      document.getElementById('quiz-progress-text').textContent = `السؤال ${qIdx + 1} من ${quizData.length}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((qIdx + 1) / quizData.length) * 100}%`;
+      document.getElementById('quiz-question').textContent = item.q;
+      document.getElementById('quiz-feedback').classList.add('hidden');
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+      document.getElementById('quiz-options').innerHTML = item.options.map((opt, i) => `
+        <button type="button" data-i="${i}" class="q-opt text-right p-4 rounded-xl border border-sageBorder bg-sageBg hover:border-emeraldBrand hover:bg-emerald-50 text-xs sm:text-sm font-bold text-forest transition">
+          ${opt}
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.q-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (qLocked) return;
+          qLocked = true;
+          const chosen = parseInt(btn.dataset.i, 10);
+          const all = document.querySelectorAll('.q-opt');
+          all.forEach(b => b.disabled = true);
+          const fb = document.getElementById('quiz-feedback');
+          if (chosen === item.correct) {
+            qScore++;
+            document.getElementById('quiz-score').textContent = qScore;
+            btn.className = 'q-opt text-right p-4 rounded-xl border-2 border-emeraldBrand bg-emerald-100 text-xs sm:text-sm font-extrabold text-forest';
+            fb.className = 'mt-4 p-4 rounded-xl text-xs sm:text-sm font-bold bg-emerald-50 border border-emeraldBrand/40 text-forest';
+            fb.textContent = `إجابة صحيحة! ${item.note}`;
+          } else {
+            btn.className = 'q-opt text-right p-4 rounded-xl border-2 border-rose-500 bg-rose-50 text-xs sm:text-sm font-extrabold text-rose-800';
+            all[item.correct].className = 'q-opt text-right p-4 rounded-xl border-2 border-emeraldBrand bg-emerald-100 text-xs sm:text-sm font-extrabold text-forest';
+            fb.className = 'mt-4 p-4 rounded-xl text-xs sm:text-sm font-bold bg-rose-50 border border-rose-200 text-rose-800';
+            fb.textContent = `إجابة غير صحيحة. الصواب: "${item.options[item.correct]}". ${item.note}`;
+          }
+          fb.classList.remove('hidden');
+          const nextBtn = document.getElementById('quiz-next-btn');
+          nextBtn.textContent = qIdx === quizData.length - 1 ? 'عرض النتيجة' : 'السؤال التالي';
+          nextBtn.classList.remove('hidden');
+        });
+      });
+    }
+
+    document.getElementById('quiz-next-btn').addEventListener('click', () => {
+      if (qIdx < quizData.length - 1) {
+        qIdx++;
+        loadQuestion();
+      } else {
+        document.getElementById('quiz-content').classList.add('hidden');
+        document.getElementById('quiz-result').classList.remove('hidden');
+        document.getElementById('quiz-result-text').textContent = `نتيجتك النهائية: ${qScore} من ${quizData.length} إجابات صحيحة!`;
+      }
+    });
+
+    document.getElementById('quiz-retry-btn').addEventListener('click', () => {
+      qIdx = 0; qScore = 0;
+      document.getElementById('quiz-score').textContent = '0';
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-content').classList.remove('hidden');
+      loadQuestion();
+    });
+    loadQuestion();
+
+    // ==========================================================
+    // Interactive Order / WhatsApp Modal
+    // ==========================================================
+    const orderModal = document.getElementById('order-modal');
+    const orderName = document.getElementById('order-name');
+    const orderService = document.getElementById('order-service');
+    const orderDetails = document.getElementById('order-details');
+    const orderBudget = document.getElementById('order-budget');
+    const liveWaPreview = document.getElementById('live-wa-preview');
+
+    function buildWhatsAppMessage() {
+      const name = orderName.value.trim() || '[الاسم]';
+      const service = orderService.value;
+      const details = orderDetails.value.trim() || '[تفاصيل المشروع / المطلوب]';
+      const budget = orderBudget.value.trim();
+      let msg =
+        `مرحبًا، أرغب في طلب خدمة من موقع «Excel & Power BI»:\n` +
+        `• الاسم: ${name}\n` +
+        `• نوع الخدمة: ${service}\n` +
+        `• التفاصيل: ${details}`;
+      if (budget) msg += `\n• الميزانية التقريبية: ${budget}`;
+      return msg;
+    }
+
+    function updateLivePreview() {
+      liveWaPreview.textContent = buildWhatsAppMessage();
+    }
+
+    function openOrderModal(defaultService) {
+      if (window.innerWidth < 1024) closeSidebar();
+      if (defaultService) orderService.value = defaultService;
+      updateLivePreview();
+      orderModal.classList.remove('hidden');
+      orderModal.classList.add('flex');
+    }
+
+    function closeOrderModal() {
+      orderModal.classList.add('hidden');
+      orderModal.classList.remove('flex');
+    }
+
+    [orderName, orderService, orderDetails, orderBudget].forEach(el => {
+      el.addEventListener('input', updateLivePreview);
+      el.addEventListener('change', updateLivePreview);
+    });
+
+    document.getElementById('close-modal-btn').addEventListener('click', closeOrderModal);
+    orderModal.addEventListener('click', e => {
+      if (e.target === orderModal) closeOrderModal();
+    });
+
+    document.getElementById('copy-wa-btn').addEventListener('click', () => {
+      copyTextToClipboard(buildWhatsAppMessage(), 'تم نسخ رسالة واتساب بنجاح!');
+    });
+
+    document.getElementById('order-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const msg = buildWhatsAppMessage();
+      const url = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener');
+      showToast('جاري فتح واتساب برسالتك الجاهزة!');
+    });
+
+    updateLivePreview();
+  </script>
+</body>
+</html>
