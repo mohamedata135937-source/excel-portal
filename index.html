@@ -460,7 +460,7 @@
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-1.5">
                   <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold bg-emerald-100 text-emeraldBrand">Excel</span>
-                  <span class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold bg-forest text-limeBright">الملف متاح</span>
+                  <span class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold bg-forest text-limeBright">منشور</span>
                 </div>
                 <span class="text-[11px] font-bold text-gray-500">تطبيقي</span>
               </div>
@@ -470,9 +470,9 @@
             <div class="pt-3 border-t border-sageBorder space-y-2.5">
               <div class="flex items-center justify-between text-[11px] font-bold text-gray-500">
                 <span>درس عملي</span>
-                <span>ملف التدريب متاح للتحميل — الدرس قريبًا</span>
+                <span>متاح الآن</span>
               </div>
-              <a href="./data/lesson2_electronics_4branches.csv" download="lesson2_electronics_4branches.csv" data-csv-url="./data/lesson2_electronics_4branches.csv" class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-forest text-limeBright hover:bg-emeraldBrand hover:text-white transition">تحميل الملف <span class="bidi-ltr">(lesson2_electronics_4branches.csv)</span></a>
+              <a href="https://www.youtube.com/shorts/egDcJpP_CfU" data-video-url="https://www.youtube.com/shorts/egDcJpP_CfU" target="_blank" rel="noopener" class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-emeraldBrand text-white hover:bg-forest transition">مشاهدة الدرس</a><a href="./data/lesson2_electronics_4branches.csv" download="lesson2_electronics_4branches.csv" data-csv-url="./data/lesson2_electronics_4branches.csv" class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-forest text-limeBright hover:bg-emeraldBrand hover:text-white transition">تحميل الملف <span class="bidi-ltr">(lesson2_electronics_4branches.csv)</span></a>
             </div>
           </article>
           <article  data-tool-key="excel" data-level-key="beginner" data-status-key="published" class="bi-card rounded-2xl p-5 flex flex-col justify-between scroll-mt-24 hover:-translate-y-0.5 hover:shadow-lg transition">
@@ -1396,13 +1396,9 @@
           type: 'درس عملي',
           desc: 'فصل مبيعات Paid عن Credit بـ SUMIFS ومقارنة 50 فاتورة إلكترونيات (لابتوب، موبايل، شاشة، صوتيات، تابلت، ساعات، إكسسوارات).',
           url: '#excel-lesson-02',
-          videoUrl: '',
+          videoUrl: 'https://www.youtube.com/shorts/egDcJpP_CfU',
           fileUrl: '',
-          csvUrl: './data/lesson2_electronics_4branches.csv',
-          // Display-only labels: the lesson stays "published" for the filters, but the
-          // card tells the visitor the file is here and the video is still coming.
-          statusLabel: 'الملف متاح',
-          noteLabel: 'ملف التدريب متاح للتحميل — الدرس قريبًا'
+          csvUrl: './data/lesson2_electronics_4branches.csv'
         },
         {
           id: 'excel-start-sum',
@@ -2201,11 +2197,17 @@
         // Any card that carries a csvUrl gets a download button; the file name is read
         // from the end of the path, so no card is tied to one hard-coded file.
         const csvName = item.csvUrl ? String(item.csvUrl).split('/').pop() : '';
+        const watchBtn = (item.videoUrl && item.videoUrl !== '#')
+          ? `<a href="${item.videoUrl}" data-video-url="${item.videoUrl}" target="_blank" rel="noopener" class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-emeraldBrand text-white hover:bg-forest transition">مشاهدة الدرس</a>`
+          : '';
+        const csvBtn = csvName
+          ? `<a href="${item.csvUrl}" download="${csvName}" data-csv-url="${item.csvUrl}" class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-forest text-limeBright hover:bg-emeraldBrand hover:text-white transition">تحميل الملف <span class="bidi-ltr">(${csvName})</span></a>`
+          : '';
         let actionBtn = '';
         if (!isPublished) {
           actionBtn = `<button type="button" onclick="showToast('هذا الدرس قيد التجهيز وسيتم إضافته قريبًا!')" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-sageBg text-gray-500 border border-sageBorder hover:border-emeraldBrand hover:text-forest transition">قريبًا</button>`;
-        } else if (csvName) {
-          actionBtn = `<a href="${item.csvUrl}" download="${csvName}" data-csv-url="${item.csvUrl}" class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-forest text-limeBright hover:bg-emeraldBrand hover:text-white transition">تحميل الملف <span class="bidi-ltr">(${csvName})</span></a>`;
+        } else if (watchBtn || csvBtn) {
+          actionBtn = watchBtn + csvBtn;
         } else if (item.fileUrl) {
           actionBtn = `<a href="${item.fileUrl}" data-file-url="${item.fileUrl}" ${item.fileUrl === '#' ? `onclick="event.preventDefault(); showToast('أضف رابط ملف تمرين-SUMIFS-اكسل-للمبتدئين.xlsx داخل CONFIG.LESSONS')"` : ''} class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-forest text-limeBright hover:bg-emeraldBrand hover:text-white transition">تحميل التمرين</a>`;
         } else {
