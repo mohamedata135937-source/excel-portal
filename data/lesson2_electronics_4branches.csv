@@ -1,0 +1,51 @@
+Invoice_ID,Date,Branch,Category,Product,Qty,Unit_Price,Total,Payment_Status
+INV-301,2026-12-01,Cairo,Laptop,HP Pavilion 15,2,28000,56000,Paid
+INV-302,2026-12-01,Alexandria,Smartphone,Samsung A55,3,18500,55500,Paid
+INV-303,2026-12-01,Giza,Audio,Sony WH-1000XM5,2,14500,29000,Credit
+INV-304,2026-12-01,Mansoura,Tablet,iPad 10th Gen,1,22000,22000,Paid
+INV-305,2026-12-02,Cairo,Monitor,LG UltraGear 27,2,11500,23000,Paid
+INV-306,2026-12-02,Alexandria,Laptop,Dell Inspiron 15,1,26500,26500,Credit
+INV-307,2026-12-02,Giza,Smartwatch,Apple Watch SE,2,13500,27000,Paid
+INV-308,2026-12-02,Mansoura,Accessories,Anker 65W Charger,5,1400,7000,Paid
+INV-309,2026-12-03,Cairo,Smartphone,iPhone 15,1,42000,42000,Credit
+INV-310,2026-12-03,Alexandria,Audio,AirPods Pro 2,2,11200,22400,Paid
+INV-311,2026-12-03,Giza,Monitor,Samsung Odyssey G5,1,13000,13000,Paid
+INV-312,2026-12-03,Mansoura,Smartphone,Xiaomi Redmi Note 13,4,9500,38000,Paid
+INV-313,2026-12-04,Cairo,Laptop,Lenovo IdeaPad 3,2,21000,42000,Paid
+INV-314,2026-12-04,Alexandria,Tablet,Samsung Tab S9 FE,1,19500,19500,Paid
+INV-315,2026-12-04,Giza,Accessories,Logitech MX Master 3S,3,4800,14400,Credit
+INV-316,2026-12-04,Mansoura,Audio,JBL Tune 770NC,3,3800,11400,Paid
+INV-317,2026-12-05,Cairo,Smartwatch,Huawei Watch GT4,2,9800,19600,Paid
+INV-318,2026-12-05,Alexandria,Monitor,AOC 24G2 144Hz,2,8200,16400,Credit
+INV-319,2026-12-05,Giza,Laptop,MacBook Air M2,1,52000,52000,Paid
+INV-320,2026-12-05,Mansoura,Smartwatch,Samsung Watch 6,2,10500,21000,Paid
+INV-321,2026-12-06,Cairo,Accessories,SanDisk 1TB SSD,4,4200,16800,Paid
+INV-322,2026-12-06,Alexandria,Smartphone,iPhone 14,1,33000,33000,Paid
+INV-323,2026-12-06,Giza,Tablet,Lenovo Tab P11,2,11500,23000,Paid
+INV-324,2026-12-06,Mansoura,Laptop,HP ProBook 450,1,31000,31000,Credit
+INV-325,2026-12-07,Cairo,Monitor,Dell 27 IPS,2,9500,19000,Credit
+INV-326,2026-12-07,Alexandria,Accessories,Keychron K2 Keyboard,2,4600,9200,Paid
+INV-327,2026-12-07,Giza,Smartphone,Samsung S24,1,46000,46000,Paid
+INV-328,2026-12-07,Mansoura,Monitor,BenQ 24 IPS,2,6800,13600,Paid
+INV-329,2026-12-08,Cairo,Audio,Soundcore Space Q45,3,5200,15600,Paid
+INV-330,2026-12-08,Alexandria,Smartwatch,Garmin Forerunner 55,1,12500,12500,Paid
+INV-331,2026-12-08,Giza,Accessories,Baseus 20000mAh PowerBank,4,1900,7600,Credit
+INV-332,2026-12-08,Mansoura,Smartphone,Realme 12 Pro,2,14500,29000,Paid
+INV-333,2026-12-09,Cairo,Tablet,Xiaomi Pad 6,2,16500,33000,Paid
+INV-334,2026-12-09,Alexandria,Laptop,Asus VivoBook 15,1,24500,24500,Paid
+INV-335,2026-12-09,Giza,Audio,JBL Flip 6,2,6200,12400,Paid
+INV-336,2026-12-09,Mansoura,Accessories,TP-Link Wi-Fi 6 Router,3,3200,9600,Credit
+INV-337,2026-12-10,Cairo,Smartphone,Samsung A35,2,14200,28400,Paid
+INV-338,2026-12-10,Alexandria,Monitor,Samsung 27 Curved,1,8900,8900,Credit
+INV-339,2026-12-10,Giza,Smartwatch,Xiaomi Watch S3,2,6900,13800,Paid
+INV-340,2026-12-10,Mansoura,Tablet,Huawei MatePad 11,1,15500,15500,Paid
+INV-341,2026-12-11,Cairo,Laptop,Acer Aspire 5,1,23500,23500,Credit
+INV-342,2026-12-11,Alexandria,Audio,Sony WF-1000XM5,1,11800,11800,Paid
+INV-343,2026-12-11,Giza,Monitor,LG 32 4K,1,21000,21000,Paid
+INV-344,2026-12-11,Mansoura,Laptop,Lenovo ThinkPad E14,1,34000,34000,Paid
+INV-345,2026-12-12,Cairo,Accessories,Razer DeathAdder V3,2,3900,7800,Paid
+INV-346,2026-12-12,Alexandria,Smartwatch,Apple Watch Series 9,1,22500,22500,Paid
+INV-347,2026-12-12,Giza,Smartphone,OnePlus 12R,1,29000,29000,Paid
+INV-348,2026-12-12,Mansoura,Audio,Anker Soundcore Liberty 4,2,4900,9800,Credit
+INV-349,2026-12-13,Cairo,Smartwatch,Amazfit Balance,2,9200,18400,Paid
+INV-350,2026-12-13,Alexandria,Tablet,iPad Air M2,1,32000,32000,Paid
