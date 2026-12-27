@@ -472,7 +472,7 @@
                 <span>درس عملي</span>
                 <span>متاح الآن</span>
               </div>
-              <a href="https://www.youtube.com/shorts/egDcJpP_CfU" data-video-url="https://www.youtube.com/shorts/egDcJpP_CfU" target="_blank" rel="noopener" class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-emeraldBrand text-white hover:bg-forest transition">مشاهدة الدرس</a><a href="./data/lesson2_electronics_4branches.csv" download="lesson2_electronics_4branches.csv" data-csv-url="./data/lesson2_electronics_4branches.csv" class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-forest text-limeBright hover:bg-emeraldBrand hover:text-white transition">تحميل الملف <span class="bidi-ltr">(lesson2_electronics_4branches.csv)</span></a>
+              <a href="https://youtu.be/nnmuDoQQ2Q0" data-video-url="https://youtu.be/nnmuDoQQ2Q0" target="_blank" rel="noopener" class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-emeraldBrand text-white hover:bg-forest transition">مشاهدة الدرس</a><a href="https://www.youtube.com/shorts/egDcJpP_CfU" data-short-url="https://www.youtube.com/shorts/egDcJpP_CfU" target="_blank" rel="noopener" class="block text-center w-full py-2 rounded-xl text-[11px] font-extrabold border border-emeraldBrand text-emeraldBrand hover:bg-emeraldBrand hover:text-white transition">أو شاهد الشورت المختصر</a><a href="./data/lesson2_electronics_4branches.csv" download="lesson2_electronics_4branches.csv" data-csv-url="./data/lesson2_electronics_4branches.csv" class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-forest text-limeBright hover:bg-emeraldBrand hover:text-white transition">تحميل الملف <span class="bidi-ltr">(lesson2_electronics_4branches.csv)</span></a>
             </div>
           </article>
           <article  data-tool-key="excel" data-level-key="beginner" data-status-key="published" class="bi-card rounded-2xl p-5 flex flex-col justify-between scroll-mt-24 hover:-translate-y-0.5 hover:shadow-lg transition">
@@ -1396,7 +1396,7 @@
           type: 'درس عملي',
           desc: 'فصل مبيعات Paid عن Credit بـ SUMIFS ومقارنة 50 فاتورة إلكترونيات (لابتوب، موبايل، شاشة، صوتيات، تابلت، ساعات، إكسسوارات).',
           url: '#excel-lesson-02',
-          videoUrl: 'https://www.youtube.com/shorts/egDcJpP_CfU',
+          videoUrl: 'https://youtu.be/nnmuDoQQ2Q0', shortUrl: 'https://www.youtube.com/shorts/egDcJpP_CfU',
           fileUrl: '',
           csvUrl: './data/lesson2_electronics_4branches.csv'
         },
@@ -2207,7 +2207,7 @@
         if (!isPublished) {
           actionBtn = `<button type="button" onclick="showToast('هذا الدرس قيد التجهيز وسيتم إضافته قريبًا!')" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-sageBg text-gray-500 border border-sageBorder hover:border-emeraldBrand hover:text-forest transition">قريبًا</button>`;
         } else if (watchBtn || csvBtn) {
-          actionBtn = watchBtn + csvBtn;
+          actionBtn = watchBtn + (item.shortUrl ? `<a href="${item.shortUrl}" data-short-url="${item.shortUrl}" target="_blank" rel="noopener" class="block text-center w-full py-2 rounded-xl text-[11px] font-extrabold border border-emeraldBrand text-emeraldBrand hover:bg-emeraldBrand hover:text-white transition">أو شاهد الشورت المختصر</a>` : '') + csvBtn;
         } else if (item.fileUrl) {
           actionBtn = `<a href="${item.fileUrl}" data-file-url="${item.fileUrl}" ${item.fileUrl === '#' ? `onclick="event.preventDefault(); showToast('أضف رابط ملف تمرين-SUMIFS-اكسل-للمبتدئين.xlsx داخل CONFIG.LESSONS')"` : ''} class="block text-center w-full py-2.5 rounded-xl text-xs font-extrabold bg-forest text-limeBright hover:bg-emeraldBrand hover:text-white transition">تحميل التمرين</a>`;
         } else {
